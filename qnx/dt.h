@@ -7,6 +7,7 @@ typedef struct {
     int pid, chid;
 } endpoint;
 enum operation { REGISTER, READY, BEFORE, AFTER, REPORT, APPLY, COUNT, QUIT, CRASH };
+#define DT_LIMIT 24
 typedef struct {
     int op, id, payload, value;
     endpoint peer;

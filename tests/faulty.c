@@ -12,10 +12,7 @@ int dt_dispenser(message m, int keyed) {
 int dt_spooler(message m, int keyed) {
     static int queries;
     (void)keyed;
-    if (m.op == APPLY)
-        queries = 1;
-    if (m.op == COUNT && queries) {
-        queries = 0;
+    if (m.op == COUNT && ++queries == 3) {
         return 1;
     }
     return 0;

@@ -1,9 +1,10 @@
 CC = qcc
 CFLAGS = -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror -g
 ADAPTERS ?= adapters.c
-../build/dt: main.c dt.h control.c fixtures.c $(ADAPTERS) ../build/libdt.a
+SERVICE ?= ../examples/label_queue.c
+../build/dt: main.c dt.h queue.h control.c fixtures.c $(ADAPTERS) $(SERVICE) ../build/libdt.a
 	mkdir -p ../build
-	$(CC) $(CFLAGS) -I. main.c fixtures.c control.c $(ADAPTERS) ../build/libdt.a -lham -o $@
+	$(CC) $(CFLAGS) -I. main.c fixtures.c control.c $(ADAPTERS) $(SERVICE) ../build/libdt.a -lham -o $@
 
 ../build/libdt.a: dt.c dt.h
 	mkdir -p ../build

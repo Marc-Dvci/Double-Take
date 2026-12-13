@@ -1,0 +1,2115 @@
+QNX 8.0.0
+2202140078 109040 /tmp/dt
+TRIAL /tmp/dt duck last stream 481:1:before 481:1:none 482:7:before 482:7:none
+start 19615768 19619867 19619866 19619865 481
+command 1 481 1 before
+gate 1 before 19619866 0 1
+result 1 3 0
+restart 19619868
+command 2 481 1 none
+gate 2 before 19619868 0 0
+gate 2 after 19619868 1 0
+result 2 0 1
+command 3 482 7 before
+gate 3 before 19619868 0 1
+result 3 3 0
+restart 19623964
+command 4 482 7 none
+gate 4 before 19623964 0 0
+gate 4 after 19623964 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck keyed stream 481:1:before 481:1:none 482:7:before 482:7:none
+start 19644440 19648539 19648538 19648537 481
+command 1 481 1 before
+gate 1 before 19648538 0 1
+result 1 3 0
+restart 19648540
+command 2 481 1 none
+gate 2 before 19648540 0 0
+gate 2 after 19648540 1 0
+result 2 0 1
+command 3 482 7 before
+gate 3 before 19648540 0 1
+result 3 3 0
+restart 19652636
+command 4 482 7 none
+gate 4 before 19652636 0 0
+gate 4 after 19652636 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:before 481:1:none 482:7:after 482:7:none
+start 19673112 19677211 19677210 19677209 481
+command 1 481 1 before
+gate 1 before 19677210 0 1
+result 1 3 0
+restart 19677212
+command 2 481 1 none
+gate 2 before 19677212 0 0
+gate 2 after 19677212 1 0
+result 2 0 1
+command 3 482 7 after
+gate 3 before 19677212 0 0
+gate 3 after 19677212 1 1
+result 3 3 1
+restart 19681308
+command 4 482 7 none
+gate 4 before 19681308 1 0
+gate 4 after 19681308 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck keyed stream 481:1:before 481:1:none 482:7:after 482:7:none
+start 19701784 19705883 19705882 19705881 481
+command 1 481 1 before
+gate 1 before 19705882 0 1
+result 1 3 0
+restart 19705884
+command 2 481 1 none
+gate 2 before 19705884 0 0
+gate 2 after 19705884 1 0
+result 2 0 1
+command 3 482 7 after
+gate 3 before 19705884 0 0
+gate 3 after 19705884 1 1
+result 3 3 1
+restart 19709980
+command 4 482 7 none
+gate 4 before 19709980 1 0
+gate 4 after 19709980 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:after 481:1:none 482:7:before 482:7:none
+start 19730456 19734555 19734554 19734553 481
+command 1 481 1 after
+gate 1 before 19734554 0 0
+gate 1 after 19734554 1 1
+result 1 3 1
+restart 19734556
+command 2 481 1 none
+gate 2 before 19734556 1 0
+gate 2 after 19734556 1 0
+result 2 0 1
+command 3 482 7 before
+gate 3 before 19734556 0 1
+result 3 3 0
+restart 19738652
+command 4 482 7 none
+gate 4 before 19738652 0 0
+gate 4 after 19738652 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck keyed stream 481:1:after 481:1:none 482:7:before 482:7:none
+start 19759128 19763227 19763226 19763225 481
+command 1 481 1 after
+gate 1 before 19763226 0 0
+gate 1 after 19763226 1 1
+result 1 3 1
+restart 19763228
+command 2 481 1 none
+gate 2 before 19763228 1 0
+gate 2 after 19763228 1 0
+result 2 0 1
+command 3 482 7 before
+gate 3 before 19763228 0 1
+result 3 3 0
+restart 19767324
+command 4 482 7 none
+gate 4 before 19767324 0 0
+gate 4 after 19767324 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:after 481:1:none 482:7:after 482:7:none
+start 19787800 19791899 19791898 19791897 481
+command 1 481 1 after
+gate 1 before 19791898 0 0
+gate 1 after 19791898 1 1
+result 1 3 1
+restart 19791900
+command 2 481 1 none
+gate 2 before 19791900 1 0
+gate 2 after 19791900 1 0
+result 2 0 1
+command 3 482 7 after
+gate 3 before 19791900 0 0
+gate 3 after 19791900 1 1
+result 3 3 1
+restart 19795996
+command 4 482 7 none
+gate 4 before 19795996 1 0
+gate 4 after 19795996 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck keyed stream 481:1:after 481:1:none 482:7:after 482:7:none
+start 19816472 19820571 19820570 19820569 481
+command 1 481 1 after
+gate 1 before 19820570 0 0
+gate 1 after 19820570 1 1
+result 1 3 1
+restart 19820572
+command 2 481 1 none
+gate 2 before 19820572 1 0
+gate 2 after 19820572 1 0
+result 2 0 1
+command 3 482 7 after
+gate 3 before 19820572 0 0
+gate 3 after 19820572 1 1
+result 3 3 1
+restart 19824668
+command 4 482 7 none
+gate 4 before 19824668 1 0
+gate 4 after 19824668 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:before 482:7:before 481:1:none 482:7:none
+start 19845144 19849243 19849242 19849241 481
+command 1 481 1 before
+gate 1 before 19849242 0 1
+result 1 3 0
+restart 19849244
+command 2 482 7 before
+gate 2 before 19849244 0 1
+result 2 3 0
+restart 19849245
+command 3 481 1 none
+gate 3 before 19849245 0 0
+gate 3 after 19849245 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 19849245 0 0
+gate 4 after 19849245 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck keyed stream 481:1:before 482:7:before 481:1:none 482:7:none
+start 19873816 19877915 19877914 19877913 481
+command 1 481 1 before
+gate 1 before 19877914 0 1
+result 1 3 0
+restart 19877916
+command 2 482 7 before
+gate 2 before 19877916 0 1
+result 2 3 0
+restart 19882012
+command 3 481 1 none
+gate 3 before 19882012 0 0
+gate 3 after 19882012 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 19882012 0 0
+gate 4 after 19882012 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:before 482:7:after 481:1:none 482:7:none
+start 19902488 19906587 19906586 19906585 481
+command 1 481 1 before
+gate 1 before 19906586 0 1
+result 1 3 0
+restart 19906588
+command 2 482 7 after
+gate 2 before 19906588 0 0
+gate 2 after 19906588 1 1
+result 2 3 1
+restart 19910684
+command 3 481 1 none
+gate 3 before 19910684 0 0
+gate 3 after 19910684 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 19910684 1 0
+gate 4 after 19910684 2 0
+result 4 0 2
+observed 481 1
+observed 482 2
+end 3
+TRIAL /tmp/dt duck keyed stream 481:1:before 482:7:after 481:1:none 482:7:none
+start 19931160 19935259 19935258 19935257 481
+command 1 481 1 before
+gate 1 before 19935258 0 1
+result 1 3 0
+restart 19935260
+command 2 482 7 after
+gate 2 before 19935260 0 0
+gate 2 after 19935260 1 1
+result 2 3 1
+restart 19939356
+command 3 481 1 none
+gate 3 before 19939356 0 0
+gate 3 after 19939356 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 19939356 1 0
+gate 4 after 19939356 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:after 482:7:before 481:1:none 482:7:none
+start 19959832 19963931 19963930 19963929 481
+command 1 481 1 after
+gate 1 before 19963930 0 0
+gate 1 after 19963930 1 1
+result 1 3 1
+restart 19963932
+command 2 482 7 before
+gate 2 before 19963932 0 1
+result 2 3 0
+restart 19968028
+command 3 481 1 none
+gate 3 before 19968028 1 0
+gate 3 after 19968028 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 19968028 0 0
+gate 4 after 19968028 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck keyed stream 481:1:after 482:7:before 481:1:none 482:7:none
+start 19988504 19992603 19992602 19992601 481
+command 1 481 1 after
+gate 1 before 19992602 0 0
+gate 1 after 19992602 1 1
+result 1 3 1
+restart 19992604
+command 2 482 7 before
+gate 2 before 19992604 0 1
+result 2 3 0
+restart 19996700
+command 3 481 1 none
+gate 3 before 19996700 1 0
+gate 3 after 19996700 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 19996700 0 0
+gate 4 after 19996700 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:after 482:7:after 481:1:none 482:7:none
+start 20017176 20021275 20021274 20021273 481
+command 1 481 1 after
+gate 1 before 20021274 0 0
+gate 1 after 20021274 1 1
+result 1 3 1
+restart 20021276
+command 2 482 7 after
+gate 2 before 20021276 0 0
+gate 2 after 20021276 1 1
+result 2 3 1
+restart 20025372
+command 3 481 1 none
+gate 3 before 20025372 1 0
+gate 3 after 20025372 2 0
+result 3 0 2
+command 4 482 7 none
+gate 4 before 20025372 1 0
+gate 4 after 20025372 2 0
+result 4 0 2
+observed 481 2
+observed 482 2
+end 4
+TRIAL /tmp/dt duck keyed stream 481:1:after 482:7:after 481:1:none 482:7:none
+start 20045848 20049947 20049946 20049945 481
+command 1 481 1 after
+gate 1 before 20049946 0 0
+gate 1 after 20049946 1 1
+result 1 3 1
+restart 20049948
+command 2 482 7 after
+gate 2 before 20049948 0 0
+gate 2 after 20049948 1 1
+result 2 3 1
+restart 20054044
+command 3 481 1 none
+gate 3 before 20054044 1 0
+gate 3 after 20054044 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 20054044 1 0
+gate 4 after 20054044 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:before 482:7:before 482:7:none 481:1:none
+start 20074520 20078619 20078618 20078617 481
+command 1 481 1 before
+gate 1 before 20078618 0 1
+result 1 3 0
+restart 20078620
+command 2 482 7 before
+gate 2 before 20078620 0 1
+result 2 3 0
+restart 20082716
+command 3 482 7 none
+gate 3 before 20082716 0 0
+gate 3 after 20082716 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20082716 0 0
+gate 4 after 20082716 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck keyed stream 481:1:before 482:7:before 482:7:none 481:1:none
+start 20103192 20107291 20107290 20107289 481
+command 1 481 1 before
+gate 1 before 20107290 0 1
+result 1 3 0
+restart 20107292
+command 2 482 7 before
+gate 2 before 20107292 0 1
+result 2 3 0
+restart 20111388
+command 3 482 7 none
+gate 3 before 20111388 0 0
+gate 3 after 20111388 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20111388 0 0
+gate 4 after 20111388 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:before 482:7:after 482:7:none 481:1:none
+start 20131864 20135963 20135962 20135961 481
+command 1 481 1 before
+gate 1 before 20135962 0 1
+result 1 3 0
+restart 20135964
+command 2 482 7 after
+gate 2 before 20135964 0 0
+gate 2 after 20135964 1 1
+result 2 3 1
+restart 20140060
+command 3 482 7 none
+gate 3 before 20140060 1 0
+gate 3 after 20140060 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20140060 0 0
+gate 4 after 20140060 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck keyed stream 481:1:before 482:7:after 482:7:none 481:1:none
+start 20160536 20164635 20164634 20164633 481
+command 1 481 1 before
+gate 1 before 20164634 0 1
+result 1 3 0
+restart 20164636
+command 2 482 7 after
+gate 2 before 20164636 0 0
+gate 2 after 20164636 1 1
+result 2 3 1
+restart 20168732
+command 3 482 7 none
+gate 3 before 20168732 1 0
+gate 3 after 20168732 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20168732 0 0
+gate 4 after 20168732 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:after 482:7:before 482:7:none 481:1:none
+start 20189208 20193307 20193306 20193305 481
+command 1 481 1 after
+gate 1 before 20193306 0 0
+gate 1 after 20193306 1 1
+result 1 3 1
+restart 20193308
+command 2 482 7 before
+gate 2 before 20193308 0 1
+result 2 3 0
+restart 20197404
+command 3 482 7 none
+gate 3 before 20197404 0 0
+gate 3 after 20197404 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20197404 1 0
+gate 4 after 20197404 2 0
+result 4 0 2
+observed 481 2
+observed 482 1
+end 3
+TRIAL /tmp/dt duck keyed stream 481:1:after 482:7:before 482:7:none 481:1:none
+start 20217880 20221979 20221978 20221977 481
+command 1 481 1 after
+gate 1 before 20221978 0 0
+gate 1 after 20221978 1 1
+result 1 3 1
+restart 20221980
+command 2 482 7 before
+gate 2 before 20221980 0 1
+result 2 3 0
+restart 20226076
+command 3 482 7 none
+gate 3 before 20226076 0 0
+gate 3 after 20226076 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20226076 1 0
+gate 4 after 20226076 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 481:1:after 482:7:after 482:7:none 481:1:none
+start 20246552 20250651 20250650 20250649 481
+command 1 481 1 after
+gate 1 before 20250650 0 0
+gate 1 after 20250650 1 1
+result 1 3 1
+restart 20250652
+command 2 482 7 after
+gate 2 before 20250652 0 0
+gate 2 after 20250652 1 1
+result 2 3 1
+restart 20254748
+command 3 482 7 none
+gate 3 before 20254748 1 0
+gate 3 after 20254748 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20254748 1 0
+gate 4 after 20254748 2 0
+result 4 0 2
+observed 481 2
+observed 482 1
+end 3
+TRIAL /tmp/dt duck keyed stream 481:1:after 482:7:after 482:7:none 481:1:none
+start 20275224 20279323 20279322 20279321 481
+command 1 481 1 after
+gate 1 before 20279322 0 0
+gate 1 after 20279322 1 1
+result 1 3 1
+restart 20279324
+command 2 482 7 after
+gate 2 before 20279324 0 0
+gate 2 after 20279324 1 1
+result 2 3 1
+restart 20283420
+command 3 482 7 none
+gate 3 before 20283420 1 0
+gate 3 after 20283420 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20283420 1 0
+gate 4 after 20283420 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:before 481:1:before 481:1:none 482:7:none
+start 20303896 20307995 20307994 20307993 482
+command 1 482 7 before
+gate 1 before 20307994 0 1
+result 1 3 0
+restart 20307996
+command 2 481 1 before
+gate 2 before 20307996 0 1
+result 2 3 0
+restart 20312092
+command 3 481 1 none
+gate 3 before 20312092 0 0
+gate 3 after 20312092 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 20312092 0 0
+gate 4 after 20312092 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck keyed stream 482:7:before 481:1:before 481:1:none 482:7:none
+start 20332568 20336667 20336666 20336665 482
+command 1 482 7 before
+gate 1 before 20336666 0 1
+result 1 3 0
+restart 20336668
+command 2 481 1 before
+gate 2 before 20336668 0 1
+result 2 3 0
+restart 20340764
+command 3 481 1 none
+gate 3 before 20340764 0 0
+gate 3 after 20340764 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 20340764 0 0
+gate 4 after 20340764 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:after 481:1:before 481:1:none 482:7:none
+start 20361240 20365339 20365338 20365337 482
+command 1 482 7 after
+gate 1 before 20365338 0 0
+gate 1 after 20365338 1 1
+result 1 3 1
+restart 20365340
+command 2 481 1 before
+gate 2 before 20365340 0 1
+result 2 3 0
+restart 20369436
+command 3 481 1 none
+gate 3 before 20369436 0 0
+gate 3 after 20369436 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 20369436 1 0
+gate 4 after 20369436 2 0
+result 4 0 2
+observed 482 2
+observed 481 1
+end 3
+TRIAL /tmp/dt duck keyed stream 482:7:after 481:1:before 481:1:none 482:7:none
+start 20389912 20394011 20394010 20394009 482
+command 1 482 7 after
+gate 1 before 20394010 0 0
+gate 1 after 20394010 1 1
+result 1 3 1
+restart 20394012
+command 2 481 1 before
+gate 2 before 20394012 0 1
+result 2 3 0
+restart 20398108
+command 3 481 1 none
+gate 3 before 20398108 0 0
+gate 3 after 20398108 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 20398108 1 0
+gate 4 after 20398108 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:before 481:1:after 481:1:none 482:7:none
+start 20418584 20422683 20422682 20422681 482
+command 1 482 7 before
+gate 1 before 20422682 0 1
+result 1 3 0
+restart 20422684
+command 2 481 1 after
+gate 2 before 20422684 0 0
+gate 2 after 20422684 1 1
+result 2 3 1
+restart 20426780
+command 3 481 1 none
+gate 3 before 20426780 1 0
+gate 3 after 20426780 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 20426780 0 0
+gate 4 after 20426780 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck keyed stream 482:7:before 481:1:after 481:1:none 482:7:none
+start 20447256 20451355 20451354 20451353 482
+command 1 482 7 before
+gate 1 before 20451354 0 1
+result 1 3 0
+restart 20451356
+command 2 481 1 after
+gate 2 before 20451356 0 0
+gate 2 after 20451356 1 1
+result 2 3 1
+restart 20455452
+command 3 481 1 none
+gate 3 before 20455452 1 0
+gate 3 after 20455452 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 20455452 0 0
+gate 4 after 20455452 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:after 481:1:after 481:1:none 482:7:none
+start 20475928 20480027 20480026 20480025 482
+command 1 482 7 after
+gate 1 before 20480026 0 0
+gate 1 after 20480026 1 1
+result 1 3 1
+restart 20480028
+command 2 481 1 after
+gate 2 before 20480028 0 0
+gate 2 after 20480028 1 1
+result 2 3 1
+restart 20484124
+command 3 481 1 none
+gate 3 before 20484124 1 0
+gate 3 after 20484124 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 20484124 1 0
+gate 4 after 20484124 2 0
+result 4 0 2
+observed 482 2
+observed 481 1
+end 3
+TRIAL /tmp/dt duck keyed stream 482:7:after 481:1:after 481:1:none 482:7:none
+start 20504600 20508699 20508698 20508697 482
+command 1 482 7 after
+gate 1 before 20508698 0 0
+gate 1 after 20508698 1 1
+result 1 3 1
+restart 20508700
+command 2 481 1 after
+gate 2 before 20508700 0 0
+gate 2 after 20508700 1 1
+result 2 3 1
+restart 20512796
+command 3 481 1 none
+gate 3 before 20512796 1 0
+gate 3 after 20512796 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 20512796 1 0
+gate 4 after 20512796 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:before 481:1:before 482:7:none 481:1:none
+start 20533272 20537371 20537370 20537369 482
+command 1 482 7 before
+gate 1 before 20537370 0 1
+result 1 3 0
+restart 20537372
+command 2 481 1 before
+gate 2 before 20537372 0 1
+result 2 3 0
+restart 20541468
+command 3 482 7 none
+gate 3 before 20541468 0 0
+gate 3 after 20541468 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20541468 0 0
+gate 4 after 20541468 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck keyed stream 482:7:before 481:1:before 482:7:none 481:1:none
+start 20561944 20566043 20566042 20566041 482
+command 1 482 7 before
+gate 1 before 20566042 0 1
+result 1 3 0
+restart 20566044
+command 2 481 1 before
+gate 2 before 20566044 0 1
+result 2 3 0
+restart 20570140
+command 3 482 7 none
+gate 3 before 20570140 0 0
+gate 3 after 20570140 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20570140 0 0
+gate 4 after 20570140 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:after 481:1:before 482:7:none 481:1:none
+start 20590616 20594715 20594714 20594713 482
+command 1 482 7 after
+gate 1 before 20594714 0 0
+gate 1 after 20594714 1 1
+result 1 3 1
+restart 20594716
+command 2 481 1 before
+gate 2 before 20594716 0 1
+result 2 3 0
+restart 20598812
+command 3 482 7 none
+gate 3 before 20598812 1 0
+gate 3 after 20598812 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20598812 0 0
+gate 4 after 20598812 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck keyed stream 482:7:after 481:1:before 482:7:none 481:1:none
+start 20619288 20623387 20623386 20623385 482
+command 1 482 7 after
+gate 1 before 20623386 0 0
+gate 1 after 20623386 1 1
+result 1 3 1
+restart 20623388
+command 2 481 1 before
+gate 2 before 20623388 0 1
+result 2 3 0
+restart 20627484
+command 3 482 7 none
+gate 3 before 20627484 1 0
+gate 3 after 20627484 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20627484 0 0
+gate 4 after 20627484 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:before 481:1:after 482:7:none 481:1:none
+start 20647960 20652059 20652058 20652057 482
+command 1 482 7 before
+gate 1 before 20652058 0 1
+result 1 3 0
+restart 20652060
+command 2 481 1 after
+gate 2 before 20652060 0 0
+gate 2 after 20652060 1 1
+result 2 3 1
+restart 20656156
+command 3 482 7 none
+gate 3 before 20656156 0 0
+gate 3 after 20656156 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20656156 1 0
+gate 4 after 20656156 2 0
+result 4 0 2
+observed 482 1
+observed 481 2
+end 3
+TRIAL /tmp/dt duck keyed stream 482:7:before 481:1:after 482:7:none 481:1:none
+start 20676632 20680731 20680730 20680729 482
+command 1 482 7 before
+gate 1 before 20680730 0 1
+result 1 3 0
+restart 20680732
+command 2 481 1 after
+gate 2 before 20680732 0 0
+gate 2 after 20680732 1 1
+result 2 3 1
+restart 20684828
+command 3 482 7 none
+gate 3 before 20684828 0 0
+gate 3 after 20684828 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20684828 1 0
+gate 4 after 20684828 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:after 481:1:after 482:7:none 481:1:none
+start 20705304 20709403 20709402 20709401 482
+command 1 482 7 after
+gate 1 before 20709402 0 0
+gate 1 after 20709402 1 1
+result 1 3 1
+restart 20709404
+command 2 481 1 after
+gate 2 before 20709404 0 0
+gate 2 after 20709404 1 1
+result 2 3 1
+restart 20713500
+command 3 482 7 none
+gate 3 before 20713500 1 0
+gate 3 after 20713500 2 0
+result 3 0 2
+command 4 481 1 none
+gate 4 before 20713500 1 0
+gate 4 after 20713500 2 0
+result 4 0 2
+observed 482 2
+observed 481 2
+end 4
+TRIAL /tmp/dt duck keyed stream 482:7:after 481:1:after 482:7:none 481:1:none
+start 20733976 20738075 20738074 20738073 482
+command 1 482 7 after
+gate 1 before 20738074 0 0
+gate 1 after 20738074 1 1
+result 1 3 1
+restart 20738076
+command 2 481 1 after
+gate 2 before 20738076 0 0
+gate 2 after 20738076 1 1
+result 2 3 1
+restart 20742172
+command 3 482 7 none
+gate 3 before 20742172 1 0
+gate 3 after 20742172 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 20742172 1 0
+gate 4 after 20742172 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:before 482:7:none 481:1:before 481:1:none
+start 20762648 20766747 20766746 20766745 482
+command 1 482 7 before
+gate 1 before 20766746 0 1
+result 1 3 0
+restart 20766748
+command 2 482 7 none
+gate 2 before 20766748 0 0
+gate 2 after 20766748 1 0
+result 2 0 1
+command 3 481 1 before
+gate 3 before 20766748 0 1
+result 3 3 0
+restart 20770844
+command 4 481 1 none
+gate 4 before 20770844 0 0
+gate 4 after 20770844 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck keyed stream 482:7:before 482:7:none 481:1:before 481:1:none
+start 20791320 20795419 20795418 20795417 482
+command 1 482 7 before
+gate 1 before 20795418 0 1
+result 1 3 0
+restart 20795420
+command 2 482 7 none
+gate 2 before 20795420 0 0
+gate 2 after 20795420 1 0
+result 2 0 1
+command 3 481 1 before
+gate 3 before 20795420 0 1
+result 3 3 0
+restart 20799516
+command 4 481 1 none
+gate 4 before 20799516 0 0
+gate 4 after 20799516 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:after 482:7:none 481:1:before 481:1:none
+start 20819992 20824091 20824090 20824089 482
+command 1 482 7 after
+gate 1 before 20824090 0 0
+gate 1 after 20824090 1 1
+result 1 3 1
+restart 20824092
+command 2 482 7 none
+gate 2 before 20824092 1 0
+gate 2 after 20824092 1 0
+result 2 0 1
+command 3 481 1 before
+gate 3 before 20824092 0 1
+result 3 3 0
+restart 20828188
+command 4 481 1 none
+gate 4 before 20828188 0 0
+gate 4 after 20828188 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck keyed stream 482:7:after 482:7:none 481:1:before 481:1:none
+start 20848664 20852763 20852762 20852761 482
+command 1 482 7 after
+gate 1 before 20852762 0 0
+gate 1 after 20852762 1 1
+result 1 3 1
+restart 20852764
+command 2 482 7 none
+gate 2 before 20852764 1 0
+gate 2 after 20852764 1 0
+result 2 0 1
+command 3 481 1 before
+gate 3 before 20852764 0 1
+result 3 3 0
+restart 20856860
+command 4 481 1 none
+gate 4 before 20856860 0 0
+gate 4 after 20856860 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:before 482:7:none 481:1:after 481:1:none
+start 20877336 20881435 20881434 20881433 482
+command 1 482 7 before
+gate 1 before 20881434 0 1
+result 1 3 0
+restart 20881436
+command 2 482 7 none
+gate 2 before 20881436 0 0
+gate 2 after 20881436 1 0
+result 2 0 1
+command 3 481 1 after
+gate 3 before 20881436 0 0
+gate 3 after 20881436 1 1
+result 3 3 1
+restart 20885532
+command 4 481 1 none
+gate 4 before 20885532 1 0
+gate 4 after 20885532 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck keyed stream 482:7:before 482:7:none 481:1:after 481:1:none
+start 20906008 20910107 20910106 20910105 482
+command 1 482 7 before
+gate 1 before 20910106 0 1
+result 1 3 0
+restart 20910108
+command 2 482 7 none
+gate 2 before 20910108 0 0
+gate 2 after 20910108 1 0
+result 2 0 1
+command 3 481 1 after
+gate 3 before 20910108 0 0
+gate 3 after 20910108 1 1
+result 3 3 1
+restart 20914204
+command 4 481 1 none
+gate 4 before 20914204 1 0
+gate 4 after 20914204 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck last stream 482:7:after 482:7:none 481:1:after 481:1:none
+start 20934680 20938779 20938778 20938777 482
+command 1 482 7 after
+gate 1 before 20938778 0 0
+gate 1 after 20938778 1 1
+result 1 3 1
+restart 20938780
+command 2 482 7 none
+gate 2 before 20938780 1 0
+gate 2 after 20938780 1 0
+result 2 0 1
+command 3 481 1 after
+gate 3 before 20938780 0 0
+gate 3 after 20938780 1 1
+result 3 3 1
+restart 20942876
+command 4 481 1 none
+gate 4 before 20942876 1 0
+gate 4 after 20942876 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt duck keyed stream 482:7:after 482:7:none 481:1:after 481:1:none
+start 20963352 20967451 20967450 20967449 482
+command 1 482 7 after
+gate 1 before 20967450 0 0
+gate 1 after 20967450 1 1
+result 1 3 1
+restart 20967452
+command 2 482 7 none
+gate 2 before 20967452 1 0
+gate 2 after 20967452 1 0
+result 2 0 1
+command 3 481 1 after
+gate 3 before 20967452 0 0
+gate 3 after 20967452 1 1
+result 3 3 1
+restart 20971548
+command 4 481 1 none
+gate 4 before 20971548 1 0
+gate 4 after 20971548 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:before 481:1:none 482:7:before 482:7:none
+start 20992024 20996123 20996122 20996121 481
+command 1 481 1 before
+gate 1 before 20996122 0 1
+result 1 3 0
+restart 20996124
+command 2 481 1 none
+gate 2 before 20996124 0 0
+gate 2 after 20996124 1 0
+result 2 0 1
+command 3 482 7 before
+gate 3 before 20996124 0 1
+result 3 3 0
+restart 21000220
+command 4 482 7 none
+gate 4 before 21000220 0 0
+gate 4 after 21000220 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print keyed stream 481:1:before 481:1:none 482:7:before 482:7:none
+start 21020696 21024795 21024794 21024793 481
+command 1 481 1 before
+gate 1 before 21024794 0 1
+result 1 3 0
+restart 21024796
+command 2 481 1 none
+gate 2 before 21024796 0 0
+gate 2 after 21024796 1 0
+result 2 0 1
+command 3 482 7 before
+gate 3 before 21024796 0 1
+result 3 3 0
+restart 21028892
+command 4 482 7 none
+gate 4 before 21028892 0 0
+gate 4 after 21028892 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:before 481:1:none 482:7:after 482:7:none
+start 21049368 21053467 21053466 21053465 481
+command 1 481 1 before
+gate 1 before 21053466 0 1
+result 1 3 0
+restart 21053468
+command 2 481 1 none
+gate 2 before 21053468 0 0
+gate 2 after 21053468 1 0
+result 2 0 1
+command 3 482 7 after
+gate 3 before 21053468 0 0
+gate 3 after 21053468 1 1
+result 3 3 1
+restart 21057564
+command 4 482 7 none
+gate 4 before 21057564 1 0
+gate 4 after 21057564 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print keyed stream 481:1:before 481:1:none 482:7:after 482:7:none
+start 21078040 21082139 21082138 21082137 481
+command 1 481 1 before
+gate 1 before 21082138 0 1
+result 1 3 0
+restart 21082140
+command 2 481 1 none
+gate 2 before 21082140 0 0
+gate 2 after 21082140 1 0
+result 2 0 1
+command 3 482 7 after
+gate 3 before 21082140 0 0
+gate 3 after 21082140 1 1
+result 3 3 1
+restart 21086236
+command 4 482 7 none
+gate 4 before 21086236 1 0
+gate 4 after 21086236 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:after 481:1:none 482:7:before 482:7:none
+start 21106712 21110811 21110810 21110809 481
+command 1 481 1 after
+gate 1 before 21110810 0 0
+gate 1 after 21110810 1 1
+result 1 3 1
+restart 21110812
+command 2 481 1 none
+gate 2 before 21110812 1 0
+gate 2 after 21110812 1 0
+result 2 0 1
+command 3 482 7 before
+gate 3 before 21110812 0 1
+result 3 3 0
+restart 21114908
+command 4 482 7 none
+gate 4 before 21114908 0 0
+gate 4 after 21114908 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print keyed stream 481:1:after 481:1:none 482:7:before 482:7:none
+start 21135384 21139483 21139482 21139481 481
+command 1 481 1 after
+gate 1 before 21139482 0 0
+gate 1 after 21139482 1 1
+result 1 3 1
+restart 21139484
+command 2 481 1 none
+gate 2 before 21139484 1 0
+gate 2 after 21139484 1 0
+result 2 0 1
+command 3 482 7 before
+gate 3 before 21139484 0 1
+result 3 3 0
+restart 21143580
+command 4 482 7 none
+gate 4 before 21143580 0 0
+gate 4 after 21143580 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:after 481:1:none 482:7:after 482:7:none
+start 21164056 21168155 21168154 21168153 481
+command 1 481 1 after
+gate 1 before 21168154 0 0
+gate 1 after 21168154 1 1
+result 1 3 1
+restart 21168156
+command 2 481 1 none
+gate 2 before 21168156 1 0
+gate 2 after 21168156 1 0
+result 2 0 1
+command 3 482 7 after
+gate 3 before 21168156 0 0
+gate 3 after 21168156 1 1
+result 3 3 1
+restart 21172252
+command 4 482 7 none
+gate 4 before 21172252 1 0
+gate 4 after 21172252 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print keyed stream 481:1:after 481:1:none 482:7:after 482:7:none
+start 21192728 21196827 21196826 21196825 481
+command 1 481 1 after
+gate 1 before 21196826 0 0
+gate 1 after 21196826 1 1
+result 1 3 1
+restart 21196828
+command 2 481 1 none
+gate 2 before 21196828 1 0
+gate 2 after 21196828 1 0
+result 2 0 1
+command 3 482 7 after
+gate 3 before 21196828 0 0
+gate 3 after 21196828 1 1
+result 3 3 1
+restart 21200924
+command 4 482 7 none
+gate 4 before 21200924 1 0
+gate 4 after 21200924 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:before 482:7:before 481:1:none 482:7:none
+start 21221400 21225499 21225498 21225497 481
+command 1 481 1 before
+gate 1 before 21225498 0 1
+result 1 3 0
+restart 21225500
+command 2 482 7 before
+gate 2 before 21225500 0 1
+result 2 3 0
+restart 21229596
+command 3 481 1 none
+gate 3 before 21229596 0 0
+gate 3 after 21229596 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21229596 0 0
+gate 4 after 21229596 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print keyed stream 481:1:before 482:7:before 481:1:none 482:7:none
+start 21250072 21254171 21254170 21254169 481
+command 1 481 1 before
+gate 1 before 21254170 0 1
+result 1 3 0
+restart 21254172
+command 2 482 7 before
+gate 2 before 21254172 0 1
+result 2 3 0
+restart 21258268
+command 3 481 1 none
+gate 3 before 21258268 0 0
+gate 3 after 21258268 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21258268 0 0
+gate 4 after 21258268 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:before 482:7:after 481:1:none 482:7:none
+start 21278744 21282843 21282842 21282841 481
+command 1 481 1 before
+gate 1 before 21282842 0 1
+result 1 3 0
+restart 21282844
+command 2 482 7 after
+gate 2 before 21282844 0 0
+gate 2 after 21282844 1 1
+result 2 3 1
+restart 21286940
+command 3 481 1 none
+gate 3 before 21286940 0 0
+gate 3 after 21286940 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21286940 1 0
+gate 4 after 21286940 2 0
+result 4 0 2
+observed 481 1
+observed 482 2
+end 3
+TRIAL /tmp/dt print keyed stream 481:1:before 482:7:after 481:1:none 482:7:none
+start 21307416 21311515 21311514 21311513 481
+command 1 481 1 before
+gate 1 before 21311514 0 1
+result 1 3 0
+restart 21311516
+command 2 482 7 after
+gate 2 before 21311516 0 0
+gate 2 after 21311516 1 1
+result 2 3 1
+restart 21315612
+command 3 481 1 none
+gate 3 before 21315612 0 0
+gate 3 after 21315612 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21315612 1 0
+gate 4 after 21315612 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:after 482:7:before 481:1:none 482:7:none
+start 21336088 21340187 21340186 21340185 481
+command 1 481 1 after
+gate 1 before 21340186 0 0
+gate 1 after 21340186 1 1
+result 1 3 1
+restart 21340188
+command 2 482 7 before
+gate 2 before 21340188 0 1
+result 2 3 0
+restart 21344284
+command 3 481 1 none
+gate 3 before 21344284 1 0
+gate 3 after 21344284 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21344284 0 0
+gate 4 after 21344284 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print keyed stream 481:1:after 482:7:before 481:1:none 482:7:none
+start 21364760 21368859 21368858 21368857 481
+command 1 481 1 after
+gate 1 before 21368858 0 0
+gate 1 after 21368858 1 1
+result 1 3 1
+restart 21368860
+command 2 482 7 before
+gate 2 before 21368860 0 1
+result 2 3 0
+restart 21372956
+command 3 481 1 none
+gate 3 before 21372956 1 0
+gate 3 after 21372956 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21372956 0 0
+gate 4 after 21372956 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:after 482:7:after 481:1:none 482:7:none
+start 21393432 21397531 21397530 21397529 481
+command 1 481 1 after
+gate 1 before 21397530 0 0
+gate 1 after 21397530 1 1
+result 1 3 1
+restart 21397532
+command 2 482 7 after
+gate 2 before 21397532 0 0
+gate 2 after 21397532 1 1
+result 2 3 1
+restart 21401628
+command 3 481 1 none
+gate 3 before 21401628 1 0
+gate 3 after 21401628 2 0
+result 3 0 2
+command 4 482 7 none
+gate 4 before 21401628 1 0
+gate 4 after 21401628 2 0
+result 4 0 2
+observed 481 2
+observed 482 2
+end 4
+TRIAL /tmp/dt print keyed stream 481:1:after 482:7:after 481:1:none 482:7:none
+start 21422104 21426203 21426202 21426201 481
+command 1 481 1 after
+gate 1 before 21426202 0 0
+gate 1 after 21426202 1 1
+result 1 3 1
+restart 21426204
+command 2 482 7 after
+gate 2 before 21426204 0 0
+gate 2 after 21426204 1 1
+result 2 3 1
+restart 21430300
+command 3 481 1 none
+gate 3 before 21430300 1 0
+gate 3 after 21430300 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21430300 1 0
+gate 4 after 21430300 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:before 482:7:before 482:7:none 481:1:none
+start 21450776 21454875 21454874 21454873 481
+command 1 481 1 before
+gate 1 before 21454874 0 1
+result 1 3 0
+restart 21454876
+command 2 482 7 before
+gate 2 before 21454876 0 1
+result 2 3 0
+restart 21458972
+command 3 482 7 none
+gate 3 before 21458972 0 0
+gate 3 after 21458972 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21458972 0 0
+gate 4 after 21458972 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print keyed stream 481:1:before 482:7:before 482:7:none 481:1:none
+start 21479448 21483547 21483546 21483545 481
+command 1 481 1 before
+gate 1 before 21483546 0 1
+result 1 3 0
+restart 21483548
+command 2 482 7 before
+gate 2 before 21483548 0 1
+result 2 3 0
+restart 21487644
+command 3 482 7 none
+gate 3 before 21487644 0 0
+gate 3 after 21487644 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21487644 0 0
+gate 4 after 21487644 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:before 482:7:after 482:7:none 481:1:none
+start 21508120 21512219 21512218 21512217 481
+command 1 481 1 before
+gate 1 before 21512218 0 1
+result 1 3 0
+restart 21512220
+command 2 482 7 after
+gate 2 before 21512220 0 0
+gate 2 after 21512220 1 1
+result 2 3 1
+restart 21516316
+command 3 482 7 none
+gate 3 before 21516316 1 0
+gate 3 after 21516316 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21516316 0 0
+gate 4 after 21516316 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print keyed stream 481:1:before 482:7:after 482:7:none 481:1:none
+start 21536792 21540891 21540890 21540889 481
+command 1 481 1 before
+gate 1 before 21540890 0 1
+result 1 3 0
+restart 21540892
+command 2 482 7 after
+gate 2 before 21540892 0 0
+gate 2 after 21540892 1 1
+result 2 3 1
+restart 21544988
+command 3 482 7 none
+gate 3 before 21544988 1 0
+gate 3 after 21544988 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21544988 0 0
+gate 4 after 21544988 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:after 482:7:before 482:7:none 481:1:none
+start 21565464 21569563 21569562 21569561 481
+command 1 481 1 after
+gate 1 before 21569562 0 0
+gate 1 after 21569562 1 1
+result 1 3 1
+restart 21569564
+command 2 482 7 before
+gate 2 before 21569564 0 1
+result 2 3 0
+restart 21573660
+command 3 482 7 none
+gate 3 before 21573660 0 0
+gate 3 after 21573660 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21573660 1 0
+gate 4 after 21573660 2 0
+result 4 0 2
+observed 481 2
+observed 482 1
+end 3
+TRIAL /tmp/dt print keyed stream 481:1:after 482:7:before 482:7:none 481:1:none
+start 21594136 21598235 21598234 21598233 481
+command 1 481 1 after
+gate 1 before 21598234 0 0
+gate 1 after 21598234 1 1
+result 1 3 1
+restart 21598236
+command 2 482 7 before
+gate 2 before 21598236 0 1
+result 2 3 0
+restart 21602332
+command 3 482 7 none
+gate 3 before 21602332 0 0
+gate 3 after 21602332 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21602332 1 0
+gate 4 after 21602332 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 481:1:after 482:7:after 482:7:none 481:1:none
+start 21622808 21626907 21626906 21626905 481
+command 1 481 1 after
+gate 1 before 21626906 0 0
+gate 1 after 21626906 1 1
+result 1 3 1
+restart 21626908
+command 2 482 7 after
+gate 2 before 21626908 0 0
+gate 2 after 21626908 1 1
+result 2 3 1
+restart 21631004
+command 3 482 7 none
+gate 3 before 21631004 1 0
+gate 3 after 21631004 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21631004 1 0
+gate 4 after 21631004 2 0
+result 4 0 2
+observed 481 2
+observed 482 1
+end 3
+TRIAL /tmp/dt print keyed stream 481:1:after 482:7:after 482:7:none 481:1:none
+start 21651480 21655579 21655578 21655577 481
+command 1 481 1 after
+gate 1 before 21655578 0 0
+gate 1 after 21655578 1 1
+result 1 3 1
+restart 21655580
+command 2 482 7 after
+gate 2 before 21655580 0 0
+gate 2 after 21655580 1 1
+result 2 3 1
+restart 21659676
+command 3 482 7 none
+gate 3 before 21659676 1 0
+gate 3 after 21659676 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21659676 1 0
+gate 4 after 21659676 1 0
+result 4 0 1
+observed 481 1
+observed 482 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:before 481:1:before 481:1:none 482:7:none
+start 21680152 21684251 21684250 21684249 482
+command 1 482 7 before
+gate 1 before 21684250 0 1
+result 1 3 0
+restart 21684252
+command 2 481 1 before
+gate 2 before 21684252 0 1
+result 2 3 0
+restart 21688348
+command 3 481 1 none
+gate 3 before 21688348 0 0
+gate 3 after 21688348 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21688348 0 0
+gate 4 after 21688348 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print keyed stream 482:7:before 481:1:before 481:1:none 482:7:none
+start 21708824 21712923 21712922 21712921 482
+command 1 482 7 before
+gate 1 before 21712922 0 1
+result 1 3 0
+restart 21712924
+command 2 481 1 before
+gate 2 before 21712924 0 1
+result 2 3 0
+restart 21717020
+command 3 481 1 none
+gate 3 before 21717020 0 0
+gate 3 after 21717020 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21717020 0 0
+gate 4 after 21717020 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:after 481:1:before 481:1:none 482:7:none
+start 21737496 21741595 21741594 21741593 482
+command 1 482 7 after
+gate 1 before 21741594 0 0
+gate 1 after 21741594 1 1
+result 1 3 1
+restart 21741596
+command 2 481 1 before
+gate 2 before 21741596 0 1
+result 2 3 0
+restart 21745692
+command 3 481 1 none
+gate 3 before 21745692 0 0
+gate 3 after 21745692 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21745692 1 0
+gate 4 after 21745692 2 0
+result 4 0 2
+observed 482 2
+observed 481 1
+end 3
+TRIAL /tmp/dt print keyed stream 482:7:after 481:1:before 481:1:none 482:7:none
+start 21766168 21770267 21770266 21770265 482
+command 1 482 7 after
+gate 1 before 21770266 0 0
+gate 1 after 21770266 1 1
+result 1 3 1
+restart 21770268
+command 2 481 1 before
+gate 2 before 21770268 0 1
+result 2 3 0
+restart 21774364
+command 3 481 1 none
+gate 3 before 21774364 0 0
+gate 3 after 21774364 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21774364 1 0
+gate 4 after 21774364 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:before 481:1:after 481:1:none 482:7:none
+start 21794840 21798939 21798938 21798937 482
+command 1 482 7 before
+gate 1 before 21798938 0 1
+result 1 3 0
+restart 21798940
+command 2 481 1 after
+gate 2 before 21798940 0 0
+gate 2 after 21798940 1 1
+result 2 3 1
+restart 21803036
+command 3 481 1 none
+gate 3 before 21803036 1 0
+gate 3 after 21803036 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21803036 0 0
+gate 4 after 21803036 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print keyed stream 482:7:before 481:1:after 481:1:none 482:7:none
+start 21823512 21827611 21827610 21827609 482
+command 1 482 7 before
+gate 1 before 21827610 0 1
+result 1 3 0
+restart 21827612
+command 2 481 1 after
+gate 2 before 21827612 0 0
+gate 2 after 21827612 1 1
+result 2 3 1
+restart 21831708
+command 3 481 1 none
+gate 3 before 21831708 1 0
+gate 3 after 21831708 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21831708 0 0
+gate 4 after 21831708 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:after 481:1:after 481:1:none 482:7:none
+start 21852184 21856283 21856282 21856281 482
+command 1 482 7 after
+gate 1 before 21856282 0 0
+gate 1 after 21856282 1 1
+result 1 3 1
+restart 21856284
+command 2 481 1 after
+gate 2 before 21856284 0 0
+gate 2 after 21856284 1 1
+result 2 3 1
+restart 21860380
+command 3 481 1 none
+gate 3 before 21860380 1 0
+gate 3 after 21860380 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21860380 1 0
+gate 4 after 21860380 2 0
+result 4 0 2
+observed 482 2
+observed 481 1
+end 3
+TRIAL /tmp/dt print keyed stream 482:7:after 481:1:after 481:1:none 482:7:none
+start 21880856 21884955 21884954 21884953 482
+command 1 482 7 after
+gate 1 before 21884954 0 0
+gate 1 after 21884954 1 1
+result 1 3 1
+restart 21884956
+command 2 481 1 after
+gate 2 before 21884956 0 0
+gate 2 after 21884956 1 1
+result 2 3 1
+restart 21889052
+command 3 481 1 none
+gate 3 before 21889052 1 0
+gate 3 after 21889052 1 0
+result 3 0 1
+command 4 482 7 none
+gate 4 before 21889052 1 0
+gate 4 after 21889052 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:before 481:1:before 482:7:none 481:1:none
+start 21909528 21913627 21913626 21913625 482
+command 1 482 7 before
+gate 1 before 21913626 0 1
+result 1 3 0
+restart 21913628
+command 2 481 1 before
+gate 2 before 21913628 0 1
+result 2 3 0
+restart 21917724
+command 3 482 7 none
+gate 3 before 21917724 0 0
+gate 3 after 21917724 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21917724 0 0
+gate 4 after 21917724 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print keyed stream 482:7:before 481:1:before 482:7:none 481:1:none
+start 21938200 21942299 21942298 21942297 482
+command 1 482 7 before
+gate 1 before 21942298 0 1
+result 1 3 0
+restart 21942300
+command 2 481 1 before
+gate 2 before 21942300 0 1
+result 2 3 0
+restart 21946396
+command 3 482 7 none
+gate 3 before 21946396 0 0
+gate 3 after 21946396 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21946396 0 0
+gate 4 after 21946396 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:after 481:1:before 482:7:none 481:1:none
+start 21966872 21970971 21970970 21970969 482
+command 1 482 7 after
+gate 1 before 21970970 0 0
+gate 1 after 21970970 1 1
+result 1 3 1
+restart 21970972
+command 2 481 1 before
+gate 2 before 21970972 0 1
+result 2 3 0
+restart 21975068
+command 3 482 7 none
+gate 3 before 21975068 1 0
+gate 3 after 21975068 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 21975068 0 0
+gate 4 after 21975068 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print keyed stream 482:7:after 481:1:before 482:7:none 481:1:none
+start 21995544 21999643 21999642 21999641 482
+command 1 482 7 after
+gate 1 before 21999642 0 0
+gate 1 after 21999642 1 1
+result 1 3 1
+restart 21999644
+command 2 481 1 before
+gate 2 before 21999644 0 1
+result 2 3 0
+restart 22003740
+command 3 482 7 none
+gate 3 before 22003740 1 0
+gate 3 after 22003740 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 22003740 0 0
+gate 4 after 22003740 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:before 481:1:after 482:7:none 481:1:none
+start 22024216 22028315 22028314 22028313 482
+command 1 482 7 before
+gate 1 before 22028314 0 1
+result 1 3 0
+restart 22028316
+command 2 481 1 after
+gate 2 before 22028316 0 0
+gate 2 after 22028316 1 1
+result 2 3 1
+restart 22032412
+command 3 482 7 none
+gate 3 before 22032412 0 0
+gate 3 after 22032412 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 22032412 1 0
+gate 4 after 22032412 2 0
+result 4 0 2
+observed 482 1
+observed 481 2
+end 3
+TRIAL /tmp/dt print keyed stream 482:7:before 481:1:after 482:7:none 481:1:none
+start 22052888 22056987 22056986 22056985 482
+command 1 482 7 before
+gate 1 before 22056986 0 1
+result 1 3 0
+restart 22056988
+command 2 481 1 after
+gate 2 before 22056988 0 0
+gate 2 after 22056988 1 1
+result 2 3 1
+restart 22061084
+command 3 482 7 none
+gate 3 before 22061084 0 0
+gate 3 after 22061084 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 22061084 1 0
+gate 4 after 22061084 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:after 481:1:after 482:7:none 481:1:none
+start 22081560 22085659 22085658 22085657 482
+command 1 482 7 after
+gate 1 before 22085658 0 0
+gate 1 after 22085658 1 1
+result 1 3 1
+restart 22085660
+command 2 481 1 after
+gate 2 before 22085660 0 0
+gate 2 after 22085660 1 1
+result 2 3 1
+restart 22089756
+command 3 482 7 none
+gate 3 before 22089756 1 0
+gate 3 after 22089756 2 0
+result 3 0 2
+command 4 481 1 none
+gate 4 before 22089756 1 0
+gate 4 after 22089756 2 0
+result 4 0 2
+observed 482 2
+observed 481 2
+end 4
+TRIAL /tmp/dt print keyed stream 482:7:after 481:1:after 482:7:none 481:1:none
+start 22110232 22114331 22114330 22114329 482
+command 1 482 7 after
+gate 1 before 22114330 0 0
+gate 1 after 22114330 1 1
+result 1 3 1
+restart 22114332
+command 2 481 1 after
+gate 2 before 22114332 0 0
+gate 2 after 22114332 1 1
+result 2 3 1
+restart 22118428
+command 3 482 7 none
+gate 3 before 22118428 1 0
+gate 3 after 22118428 1 0
+result 3 0 1
+command 4 481 1 none
+gate 4 before 22118428 1 0
+gate 4 after 22118428 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:before 482:7:none 481:1:before 481:1:none
+start 22138904 22143003 22143002 22143001 482
+command 1 482 7 before
+gate 1 before 22143002 0 1
+result 1 3 0
+restart 22143004
+command 2 482 7 none
+gate 2 before 22143004 0 0
+gate 2 after 22143004 1 0
+result 2 0 1
+command 3 481 1 before
+gate 3 before 22143004 0 1
+result 3 3 0
+restart 22147100
+command 4 481 1 none
+gate 4 before 22147100 0 0
+gate 4 after 22147100 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print keyed stream 482:7:before 482:7:none 481:1:before 481:1:none
+start 22167576 22171675 22171674 22171673 482
+command 1 482 7 before
+gate 1 before 22171674 0 1
+result 1 3 0
+restart 22171676
+command 2 482 7 none
+gate 2 before 22171676 0 0
+gate 2 after 22171676 1 0
+result 2 0 1
+command 3 481 1 before
+gate 3 before 22171676 0 1
+result 3 3 0
+restart 22175772
+command 4 481 1 none
+gate 4 before 22175772 0 0
+gate 4 after 22175772 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:after 482:7:none 481:1:before 481:1:none
+start 22196248 22200347 22200346 22200345 482
+command 1 482 7 after
+gate 1 before 22200346 0 0
+gate 1 after 22200346 1 1
+result 1 3 1
+restart 22200348
+command 2 482 7 none
+gate 2 before 22200348 1 0
+gate 2 after 22200348 1 0
+result 2 0 1
+command 3 481 1 before
+gate 3 before 22200348 0 1
+result 3 3 0
+restart 22204444
+command 4 481 1 none
+gate 4 before 22204444 0 0
+gate 4 after 22204444 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print keyed stream 482:7:after 482:7:none 481:1:before 481:1:none
+start 22224920 22229019 22229018 22229017 482
+command 1 482 7 after
+gate 1 before 22229018 0 0
+gate 1 after 22229018 1 1
+result 1 3 1
+restart 22229020
+command 2 482 7 none
+gate 2 before 22229020 1 0
+gate 2 after 22229020 1 0
+result 2 0 1
+command 3 481 1 before
+gate 3 before 22229020 0 1
+result 3 3 0
+restart 22233116
+command 4 481 1 none
+gate 4 before 22233116 0 0
+gate 4 after 22233116 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:before 482:7:none 481:1:after 481:1:none
+start 22253592 22257691 22257690 22257689 482
+command 1 482 7 before
+gate 1 before 22257690 0 1
+result 1 3 0
+restart 22257692
+command 2 482 7 none
+gate 2 before 22257692 0 0
+gate 2 after 22257692 1 0
+result 2 0 1
+command 3 481 1 after
+gate 3 before 22257692 0 0
+gate 3 after 22257692 1 1
+result 3 3 1
+restart 22261788
+command 4 481 1 none
+gate 4 before 22261788 1 0
+gate 4 after 22261788 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print keyed stream 482:7:before 482:7:none 481:1:after 481:1:none
+start 22282264 22286363 22286362 22286361 482
+command 1 482 7 before
+gate 1 before 22286362 0 1
+result 1 3 0
+restart 22286364
+command 2 482 7 none
+gate 2 before 22286364 0 0
+gate 2 after 22286364 1 0
+result 2 0 1
+command 3 481 1 after
+gate 3 before 22286364 0 0
+gate 3 after 22286364 1 1
+result 3 3 1
+restart 22290460
+command 4 481 1 none
+gate 4 before 22290460 1 0
+gate 4 after 22290460 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print last stream 482:7:after 482:7:none 481:1:after 481:1:none
+start 22310936 22315035 22315034 22315033 482
+command 1 482 7 after
+gate 1 before 22315034 0 0
+gate 1 after 22315034 1 1
+result 1 3 1
+restart 22315036
+command 2 482 7 none
+gate 2 before 22315036 1 0
+gate 2 after 22315036 1 0
+result 2 0 1
+command 3 481 1 after
+gate 3 before 22315036 0 0
+gate 3 after 22315036 1 1
+result 3 3 1
+restart 22319132
+command 4 481 1 none
+gate 4 before 22319132 1 0
+gate 4 after 22319132 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+TRIAL /tmp/dt print keyed stream 482:7:after 482:7:none 481:1:after 481:1:none
+start 22339608 22343707 22343706 22343705 482
+command 1 482 7 after
+gate 1 before 22343706 0 0
+gate 1 after 22343706 1 1
+result 1 3 1
+restart 22343708
+command 2 482 7 none
+gate 2 before 22343708 1 0
+gate 2 after 22343708 1 0
+result 2 0 1
+command 3 481 1 after
+gate 3 before 22343708 0 0
+gate 3 after 22343708 1 1
+result 3 3 1
+restart 22347804
+command 4 481 1 none
+gate 4 before 22347804 1 0
+gate 4 after 22347804 1 0
+result 4 0 1
+observed 482 1
+observed 481 1
+end 2
+COMPLETE

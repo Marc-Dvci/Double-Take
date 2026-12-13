@@ -1,0 +1,6 @@
+{
+  "fixture": "duck",
+  "left": "last",
+  "right": "keyed",
+  "commands": [[481, 1, "after"], [482, 7, "none"], [481, 1, "none"]]
+}

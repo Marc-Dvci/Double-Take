@@ -1,0 +1,149 @@
+{
+  "plan": {
+    "fixture": "print",
+    "left": "blind",
+    "right": "keyed",
+    "commands": [
+      [
+        971,
+        25,
+        "before"
+      ],
+      [
+        971,
+        25,
+        "after"
+      ],
+      [
+        455,
+        8,
+        "none"
+      ],
+      [
+        971,
+        25,
+        "none"
+      ],
+      [
+        455,
+        9,
+        "none"
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "policy": "blind",
+      "system": "QNX 8.0.0",
+      "build": "2202140078 109040 /tmp/dt",
+      "raw": "start 9887767 9891866 9891865 9891864 971\ncommand 1 971 25 before\ngate 1 before 9891865 0 1\nresult 1 3 0\nrestart 9891867\ncommand 2 971 25 after\ngate 2 before 9891867 0 0\ngate 2 after 9891867 1 1\nresult 2 3 1\nrestart 9895963\ncommand 3 455 8 none\ngate 3 before 9895963 0 0\ngate 3 after 9895963 1 0\nresult 3 0 1\ncommand 4 971 25 none\ngate 4 before 9895963 1 0\ngate 4 after 9895963 2 0\nresult 4 0 2\ncommand 5 455 9 none\ngate 5 before 9895963 1 0\ngate 5 after 9895963 2 0\nresult 5 0 2\nobserved 971 2\nobserved 455 2\nend 4\n",
+      "records": [
+        {
+          "worker": 9891865,
+          "next": 9891867,
+          "before": 0,
+          "count": 0,
+          "status": "ESRCH"
+        },
+        {
+          "worker": 9891867,
+          "next": 9895963,
+          "before": 0,
+          "count": 1,
+          "status": "ESRCH"
+        },
+        {
+          "worker": 9895963,
+          "next": 9895963,
+          "before": 0,
+          "count": 1,
+          "status": "OK"
+        },
+        {
+          "worker": 9895963,
+          "next": 9895963,
+          "before": 1,
+          "count": 2,
+          "status": "OK"
+        },
+        {
+          "worker": 9895963,
+          "next": 9895963,
+          "before": 1,
+          "count": 2,
+          "status": "OK"
+        }
+      ],
+      "effects": 4,
+      "confirmed": 2,
+      "issues": [
+        {
+          "id": 971,
+          "step": 4,
+          "kind": "Duplicate"
+        },
+        {
+          "id": 455,
+          "step": 5,
+          "kind": "Duplicate"
+        },
+        {
+          "id": 455,
+          "step": 5,
+          "kind": "Wrong payload"
+        },
+        {
+          "id": 455,
+          "step": 5,
+          "kind": "Conflict accepted"
+        }
+      ]
+    },
+    {
+      "policy": "keyed",
+      "system": "QNX 8.0.0",
+      "build": "2202140078 109040 /tmp/dt",
+      "raw": "start 9961495 9965594 9965593 9965592 971\ncommand 1 971 25 before\ngate 1 before 9965593 0 1\nresult 1 3 0\nrestart 9965595\ncommand 2 971 25 after\ngate 2 before 9965595 0 0\ngate 2 after 9965595 1 1\nresult 2 3 1\nrestart 9969691\ncommand 3 455 8 none\ngate 3 before 9969691 0 0\ngate 3 after 9969691 1 0\nresult 3 0 1\ncommand 4 971 25 none\ngate 4 before 9969691 1 0\ngate 4 after 9969691 1 0\nresult 4 0 1\ncommand 5 455 9 none\ngate 5 before 9969691 1 0\ngate 5 after 9969691 1 0\nresult 5 22 1\nobserved 971 1\nobserved 455 1\nend 2\n",
+      "records": [
+        {
+          "worker": 9965593,
+          "next": 9965595,
+          "before": 0,
+          "count": 0,
+          "status": "ESRCH"
+        },
+        {
+          "worker": 9965595,
+          "next": 9969691,
+          "before": 0,
+          "count": 1,
+          "status": "ESRCH"
+        },
+        {
+          "worker": 9969691,
+          "next": 9969691,
+          "before": 0,
+          "count": 1,
+          "status": "OK"
+        },
+        {
+          "worker": 9969691,
+          "next": 9969691,
+          "before": 1,
+          "count": 1,
+          "status": "OK"
+        },
+        {
+          "worker": 9969691,
+          "next": 9969691,
+          "before": 1,
+          "count": 1,
+          "status": "CONFLICT"
+        }
+      ],
+      "effects": 2,
+      "confirmed": 2,
+      "issues": []
+    }
+  ]
+}

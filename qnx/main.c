@@ -105,14 +105,35 @@ static void contest(char **argv, endpoint sensor, int token) {
     }
 }
 
-static int count(int dev) { return dt_call(dev, (message){.op = COUNT, .id = order}).value; }
+static int observed(int dev, int id) {
+    int n = dt_call(dev, (message){.op = COUNT, .id = id}).value;
+    CHECK(n >= 0);
+    return n;
+}
+static int count(int dev) { return observed(dev, order); }
+
+typedef struct {
+    int id, payload;
+    char cut[8];
+} request;
+
+static void issue(int rc, endpoint peer, request item) {
+    message cmd = {.op = APPLY, .peer = peer, .id = item.id, .payload = item.payload};
+    CHECK(MsgReply(rc, 0, &cmd, sizeof cmd) == 0);
+}
+static void connect_worker(int rc, endpoint peer, char **args) {
+    message config = {.peer = peer,
+                      .payload = !strcmp(args[1], "print"),
+                      .value = !strcmp(args[2], "last") ? 2 : !strcmp(args[2], "keyed")};
+    CHECK(MsgReply(rc, 0, &config, sizeof config) == 0);
+}
 
 static void reap(int pid) {
     int status;
     CHECK(waitpid(pid, &status, 0) == pid && WIFEXITED(status) && WEXITSTATUS(status) == 0);
 }
 
-static void run(char **argv) {
+static void run(char **argv, request *items, int length) {
     char parent[24], channel[24], line[256];
     char *save;
     int manual = !strcmp(argv[3], "manual");
@@ -145,22 +166,34 @@ static void run(char **argv) {
         return;
     }
     reply(rc, sensor, 0);
-    CHECK(count(dev) == 0);
+    if (length) {
+        for (int i = 0; i < length; i++)
+            CHECK(observed(dev, items[i].id) == 0);
+    } else
+        CHECK(count(dev) == 0);
     int first = spawnl(P_NOWAIT, argv[0], argv[0], "server", parent, channel, NULL);
     CHECK(first > 0);
     rc = receive(&m, &sender);
     CHECK(sender == first && m.op == REGISTER && m.peer.pid == first);
     endpoint server = m.peer;
     supervise(first, line);
-    reply(rc, sensor, 0);
+    connect_worker(rc, sensor, argv);
     int cp = spawnl(P_NOWAIT, argv[0], argv[0], "client", parent, channel, argv[2], NULL);
     CHECK(cp > 0);
     rc = receive(&m, &sender);
     CHECK(sender == cp && m.op == READY);
-    printf("start %d %d %d %d %d\n", director, cp, first, dp, order);
-    reply(rc, server, 0);
+    printf("start %d %d %d %d %d\n", director, cp, first, dp, length ? items[0].id : order);
+    if (length)
+        issue(rc, server, items[0]);
+    else
+        reply(rc, server, 0);
     int attempt = 1;
     for (;;) {
+        int id = length ? items[attempt - 1].id : order;
+        if (length) {
+            cut = items[attempt - 1].cut;
+            printf("command %d %d %d %s\n", attempt, id, items[attempt - 1].payload, cut);
+        }
         int crashed = 0, restarted = 0, reported = 0, retry = 0;
         int result = -1, pending = 0;
         while (!reported || (crashed && !restarted)) {
@@ -170,36 +203,45 @@ static void run(char **argv) {
                 server = m.peer;
                 restarted = 1;
                 printf("restart %d\n", sender);
-                reply(rc, sensor, 0);
+                connect_worker(rc, sensor, argv);
             } else if (m.op == REPORT) {
-                CHECK(sender == cp && !reported && m.id == order);
+                CHECK(sender == cp && !reported && m.id == id);
                 result = m.value;
                 retry = m.payload;
-                CHECK((crashed && result == ESRCH) || (!crashed && result == 0));
+                CHECK((crashed && result == ESRCH) ||
+                      (!crashed && (result == 0 || (length && result == EINVAL))));
                 reported = 1;
                 pending = rc;
-                printf("result %d %d %d\n", attempt, result, count(dev));
+                printf("result %d %d %d\n", attempt, result, observed(dev, id));
             } else {
-                CHECK(sender == server.pid && !crashed && m.id == order);
+                CHECK(sender == server.pid && !crashed && m.id == id);
                 CHECK(m.op == BEFORE || m.op == AFTER);
                 const char *name = m.op == BEFORE ? "before" : "after";
                 blocked(cp, server.pid, STATE_REPLY);
                 blocked(server.pid, director, STATE_REPLY);
-                int effects = count(dev);
+                int effects = observed(dev, id);
                 crashed = manual ? dt_decide(attempt, name, effects) : cut && !strcmp(cut, name);
-                CHECK(!crashed || attempt <= 4);
+                CHECK(length || !crashed || attempt <= 4);
                 printf("gate %d %s %d %d %d\n", attempt, name, server.pid, effects, crashed);
-                if (crashed && !manual)
+                if (crashed && !manual && !length)
                     cut = strtok_r(NULL, "+", &save);
                 reply(rc, sensor, crashed ? CRASH : 0);
             }
+        }
+        if (length) {
+            if (attempt == length) {
+                reply(pending, server, QUIT);
+                break;
+            }
+            issue(pending, server, items[attempt++]);
+            continue;
         }
         reply(pending, server, retry ? 0 : QUIT);
         if (!retry)
             break;
         CHECK(++attempt <= 5);
     }
-    CHECK(!cut);
+    CHECK(length || !cut);
     reap(cp);
     detach();
     int live = dt_connect(server);
@@ -208,8 +250,18 @@ static void run(char **argv) {
     CHECK(waitpid(first, &status, 0) == first);
     if (first != server.pid)
         CHECK(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL);
-    int effects = count(dev);
-    if (!strcmp(argv[2], "keyed")) {
+    int effects = length ? 0 : count(dev);
+    for (int i = 0; i < length; i++) {
+        int j = 0;
+        while (j < i && items[j].id != items[i].id)
+            ++j;
+        if (j != i)
+            continue;
+        int n = observed(dev, items[i].id);
+        effects += n;
+        printf("observed %d %d\n", items[i].id, n);
+    }
+    if (!length && !strcmp(argv[2], "keyed")) {
         CHECK(dt_call(dev, (message){.op = APPLY, .id = order, .payload = 2}).value == -1);
         CHECK(count(dev) == effects);
         puts("conflict rejected");
@@ -236,20 +288,34 @@ int main(int argc, char **argv) {
         else if (argc == 5)
             client(c, !strcmp(argv[4], "stop"), order);
         else if (argc == 6)
-            device(c, !strcmp(argv[4], "print"), !strcmp(argv[5], "keyed"));
+            device(c, !strcmp(argv[4], "print"), !strcmp(argv[5], "last") ? 2 : !strcmp(argv[5], "keyed"));
         else
             return 2;
         return 0;
     }
-    if (argc != 4 || argv[0][0] != '/' ||
+    int stream = argc >= 5 && argc <= 4 + DT_LIMIT && !strcmp(argv[3], "stream");
+    if ((!stream && argc != 4) || argv[0][0] != '/' ||
         strspn(argv[0], "/.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") !=
             strlen(argv[0]) ||
         (strcmp(argv[1], "duck") && strcmp(argv[1], "print")) ||
-        (strcmp(argv[2], "blind") && strcmp(argv[2], "stop") && strcmp(argv[2], "keyed"))) {
+        (strcmp(argv[2], "blind") && strcmp(argv[2], stream ? "last" : "stop") && strcmp(argv[2], "keyed"))) {
         fprintf(
             stderr,
             "usage: /tmp/dt duck|print blind|stop|keyed none|before|after|after+before|concurrent|manual\n");
         return 2;
+    }
+    if (stream) {
+        request items[DT_LIMIT];
+        for (int i = 0; i < argc - 4; i++) {
+            request *r = &items[i];
+            char extra;
+            if (sscanf(argv[4 + i], "%6d:%6d:%7[a-z]%c", &r->id, &r->payload, r->cut, &extra) != 3 ||
+                r->id < 1 || r->payload < 1 ||
+                (strcmp(r->cut, "before") && strcmp(r->cut, "after") && strcmp(r->cut, "none")))
+                return 2;
+        }
+        run(argv, items, argc - 4);
+        return 0;
     }
     if (!strcmp(argv[3], "manual"))
         alarm(510);
@@ -271,6 +337,6 @@ int main(int argc, char **argv) {
                 return 2;
         }
     }
-    run(argv);
+    run(argv, NULL, 0);
     return 0;
 }

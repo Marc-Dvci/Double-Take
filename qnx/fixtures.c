@@ -1,4 +1,5 @@
 #include "dt.h"
+#include "queue.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -44,7 +45,8 @@ void service(int director) {
         }
         CHECK(m.op == APPLY);
         dt_checkpoint(director, BEFORE, m.id);
-        int result = dt_call(dev, m).value;
+        int result = start.payload ? queue_submit(start.peer.pid, m.id, m.payload, start.value)
+                                   : dt_call(dev, m).value;
         dt_checkpoint(director, AFTER, m.id);
         CHECK(MsgReply(rc, result < 0 ? EINVAL : 0, NULL, 0) == 0);
     }
@@ -55,13 +57,13 @@ void client(int director, int stop, int id) {
     while (next.op != QUIT) {
         alarm(105);
         int server = dt_connect(next.peer);
-        message cmd = {.op = APPLY, .id = id, .payload = 1};
+        message cmd = {.op = APPLY, .id = next.id ? next.id : id, .payload = next.id ? next.payload : 1};
         int status = MsgSend(server, &cmd, sizeof cmd, NULL, 0);
         int result = status < 0 ? errno : status;
         ConnectDetach(server);
         int retry = result == ESRCH && !stop;
-        next = dt_call(director, (message){.op = REPORT, .id = id, .value = result, .payload = retry});
-        if (!retry)
+        next = dt_call(director, (message){.op = REPORT, .id = cmd.id, .value = result, .payload = retry});
+        if (!retry && next.op != APPLY)
             return;
     }
 }

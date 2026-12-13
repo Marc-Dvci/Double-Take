@@ -1,0 +1,96 @@
+{
+  "plan": {
+    "fixture": "duck",
+    "left": "last",
+    "right": "keyed",
+    "commands": [
+      [
+        481,
+        1,
+        "after"
+      ],
+      [
+        482,
+        7,
+        "none"
+      ],
+      [
+        481,
+        1,
+        "none"
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "policy": "last",
+      "system": "QNX 8.0.0",
+      "build": "2202140078 109040 /tmp/dt",
+      "raw": "start 9748503 9752602 9752601 9752600 481\ncommand 1 481 1 after\ngate 1 before 9752601 0 0\ngate 1 after 9752601 1 1\nresult 1 3 1\nrestart 9752603\ncommand 2 482 7 none\ngate 2 before 9752603 0 0\ngate 2 after 9752603 1 0\nresult 2 0 1\ncommand 3 481 1 none\ngate 3 before 9752603 1 0\ngate 3 after 9752603 2 0\nresult 3 0 2\nobserved 481 2\nobserved 482 1\nend 3\n",
+      "records": [
+        {
+          "worker": 9752601,
+          "next": 9752603,
+          "before": 0,
+          "count": 1,
+          "status": "ESRCH"
+        },
+        {
+          "worker": 9752603,
+          "next": 9752603,
+          "before": 0,
+          "count": 1,
+          "status": "OK"
+        },
+        {
+          "worker": 9752603,
+          "next": 9752603,
+          "before": 1,
+          "count": 2,
+          "status": "OK"
+        }
+      ],
+      "effects": 3,
+      "confirmed": 2,
+      "issues": [
+        {
+          "id": 481,
+          "step": 3,
+          "kind": "Duplicate"
+        }
+      ]
+    },
+    {
+      "policy": "keyed",
+      "system": "QNX 8.0.0",
+      "build": "2202140078 109040 /tmp/dt",
+      "raw": "start 9818135 9822234 9822233 9822232 481\ncommand 1 481 1 after\ngate 1 before 9822233 0 0\ngate 1 after 9822233 1 1\nresult 1 3 1\nrestart 9822235\ncommand 2 482 7 none\ngate 2 before 9822235 0 0\ngate 2 after 9822235 1 0\nresult 2 0 1\ncommand 3 481 1 none\ngate 3 before 9822235 1 0\ngate 3 after 9822235 1 0\nresult 3 0 1\nobserved 481 1\nobserved 482 1\nend 2\n",
+      "records": [
+        {
+          "worker": 9822233,
+          "next": 9822235,
+          "before": 0,
+          "count": 1,
+          "status": "ESRCH"
+        },
+        {
+          "worker": 9822235,
+          "next": 9822235,
+          "before": 0,
+          "count": 1,
+          "status": "OK"
+        },
+        {
+          "worker": 9822235,
+          "next": 9822235,
+          "before": 1,
+          "count": 1,
+          "status": "OK"
+        }
+      ],
+      "effects": 2,
+      "confirmed": 2,
+      "issues": []
+    }
+  ]
+}

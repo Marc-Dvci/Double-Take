@@ -1,4 +1,5 @@
 #include "dt.h"
+#include "queue.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -10,51 +11,31 @@
 /* The chute counter lives in the device process. The service has no
  * way to retract an effect after sending a request. */
 int dt_dispenser(message m, int keyed) {
-    static int items, last_id, last_payload;
-    if (m.op == APPLY) {
-        if (keyed && last_id == m.id) {
-            if (m.payload != last_payload)
-                return -1;
-        } else {
-            ++items;
-            last_id = m.id;
-            last_payload = m.payload;
-        }
+    static message records[DT_LIMIT];
+    static int used;
+    int total = 0, remembered = -1;
+    for (int i = 0; i < used; i++) {
+        if (records[i].id != m.id)
+            continue;
+        total++;
+        if (keyed == 1 || (keyed == 2 && i == used - 1))
+            remembered = i;
     }
-    return items;
+    if (m.op != APPLY)
+        return total;
+    if (remembered >= 0)
+        return records[remembered].payload == m.payload ? total : -1;
+    CHECK(used < DT_LIMIT);
+    records[used++] = m;
+    return total + 1;
 }
 
-/* A job enters the queue when its ticket exists. Keyed retries contend
- * for one filename. Count tickets independently on every observation. */
 int dt_spooler(message m, int keyed) {
-    static int serial;
-    char path[96];
-    if (m.op == APPLY) {
-        snprintf(path, sizeof path, "/tmp/dt-%d-%d-%d.job", getpid(), m.id, keyed ? 0 : serial);
-        int fd = open(path, O_WRONLY | O_CREAT | O_EXCL, 0600);
-        if (fd < 0 && keyed && errno == EEXIST) {
-            int saved;
-            CHECK((fd = open(path, O_RDONLY)) >= 0);
-            CHECK(read(fd, &saved, sizeof saved) == sizeof saved);
-            CHECK(close(fd) == 0);
-            if (saved != m.payload)
-                return -1;
-        } else {
-            CHECK(fd >= 0);
-            CHECK(write(fd, &m.payload, sizeof m.payload) == sizeof m.payload);
-            CHECK(close(fd) == 0);
-            ++serial;
-        }
+    if (m.op == QUIT) {
+        queue_close(getpid());
+        return 0;
     }
-    int count = 0;
-    for (int i = 0; i <= 4; ++i) {
-        snprintf(path, sizeof path, "/tmp/dt-%d-%d-%d.job", getpid(), m.id, i);
-        if (access(path, F_OK) == 0) {
-            ++count;
-            if (m.op == QUIT)
-                CHECK(unlink(path) == 0);
-        } else
-            CHECK(errno == ENOENT);
-    }
-    return count;
+    if (m.op == APPLY && queue_submit(getpid(), m.id, m.payload, keyed) < 0)
+        return -1;
+    return queue_count(getpid(), m.id);
 }

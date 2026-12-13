@@ -1,0 +1,6 @@
+{
+  "fixture": "print",
+  "left": "blind",
+  "right": "keyed",
+  "commands": [[971, 25, "before"], [971, 25, "after"], [455, 8, "none"], [971, 25, "none"], [455, 9, "none"]]
+}
