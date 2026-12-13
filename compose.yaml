@@ -1,0 +1,7 @@
+services:
+  inspector:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    cap_drop: [ALL]

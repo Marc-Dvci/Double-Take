@@ -53,7 +53,7 @@ ${repeat(
   n,
   (
     i,
-  ) => `<g transform="translate(${305 + (i - (n - 1) / 2) * 139 * scale} 165) scale(${scale})"><g style="--feed:${(98-305+(n-1)/2*139*scale)/scale}px" class="${fresh && i === 0 ? "arrive" : ""}">
+  ) => `<g transform="translate(${305 + (i - (n - 1) / 2) * 139 * scale} 165) scale(${scale})"><g style="--feed:${(98 - 305 + ((n - 1) / 2) * 139 * scale) / scale}px" class="${fresh && i === 0 ? "arrive" : ""}">
 <ellipse cy="-2" rx="61" ry="5" fill="#101214" opacity=".65"/>
 ${
   print
@@ -140,7 +140,7 @@ function seek(to) {
   $("prev").disabled = !step;
   $("next").disabled = step === Number($("seek").max);
   frames.forEach((f, i) => {
-    const j = Math.min(step, f.length - 1),
+    const j = f.indices[Math.min(step, f.indices.length - 1)],
       frame = f[j],
       r = runs[selected[i]];
     const final = j === f.length - 1;
@@ -186,7 +186,7 @@ function render() {
   );
   const unit = right.fixture === "duck" ? "duck" : "job";
   const left = runs[selected[0]],
-    total = right.effects;
+    total = Math.max(left.effects, right.effects);
   $("headline").textContent =
     "One order. " +
     ["No", "One", "Two", "Three", "Four", "Five"][total] +
@@ -198,13 +198,33 @@ function render() {
     ? "Same client error. Different device counts at failure."
     : "Inspect the client result against the independent device count.";
   $("finding").textContent = pair
-    ? `At failure ${pair[2]}, both clients saw ESRCH. Device counts at that point were ${[left, right].map((r,i) => "AB"[i]+" = "+r.events.filter((e) => e[0] === "result")[pair[2] - 1][3]).join(" and ")}.`
+    ? `At failure ${pair[2]}, both clients saw ESRCH. Device counts at that point were ${[left, right].map((r, i) => "AB"[i] + " = " + r.events.filter((e) => e[0] === "result")[pair[2] - 1][3]).join(" and ")}.`
     : right.cut === "concurrent"
       ? "Two clients submitted order 481 while the device was blocked. Both requests were queued before release."
       : right.policy === "keyed"
         ? "The device checks the command ID and payload before accepting a retry. The record survives a service restart."
         : "Each trial starts with an empty device. Select a crash schedule to inspect the outcome.";
   frames = selected.map((k) => timeline(runs[k]));
+  // Align the matching failure even when one process crossed an extra gate.
+  const errors = frames.map((f) =>
+    pair ? f.findIndex((e) => e.detail === "Try " + pair[2]) : 0,
+  );
+  const collision = Math.max(...errors);
+  frames.forEach((f, i) => {
+    f.indices = f.map((_, j) => j);
+    for (let n = errors[i]; n < collision; n++)
+      f.indices.splice(n, 0, errors[i] - 1);
+  });
+  if (pair) {
+    const b = document.createElement("button");
+    b.id = "compare";
+    b.textContent = "Compare at error";
+    b.onclick = () => {
+      stop();
+      seek(collision);
+    };
+    $("finding").append(b);
+  }
   $("lanes").innerHTML = selected
     .map(
       (k, i) =>
@@ -235,15 +255,16 @@ function render() {
       (el, j) =>
         (el.onclick = () => {
           stop();
-          seek(j);
+          seek(frames[i].indices.indexOf(j));
         }),
     );
   });
-  $("seek").max = Math.max(...frames.map((f) => f.length)) - 1;
+  $("seek").max = Math.max(...frames.map((f) => f.indices.length)) - 1;
   seek($("seek").max);
   const shorter = data.shorter[selected.at(-1)];
   if (shorter !== null) {
     const b = document.createElement("button");
+    b.id = "shorten";
     b.textContent = "Shorten to trial " + (shorter + 1);
     b.onclick = () => openRun(shorter);
     $("finding").append(b);

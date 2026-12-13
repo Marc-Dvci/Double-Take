@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!doubletake/
+!doubletake/*.py
+!web/
+!web/*.html
+!web/*.css
+!web/*.js
+!evidence/
+!evidence/qnx.txt
+**/__pycache__/

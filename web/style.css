@@ -37,6 +37,7 @@ header,
 .lanehead,
 .reading,
 #finding {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -302,7 +303,7 @@ footer {
 }
 @keyframes arrive {
   from {
-    transform: translate(var(--feed), -44px) scale(.5);
+    transform: translate(var(--feed), -44px) scale(0.5);
     opacity: 0;
   }
   to {

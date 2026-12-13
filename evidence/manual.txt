@@ -1,0 +1,34 @@
+start 16711704 16732188 16728089 16719899 481
+1 attempt=1 gate=before effects=0
+16711704   1 tmp/dt                        10r CONDVAR        (0x23025f30c0)
+16711704   2 tmp/dt                        10r RECEIVE        2
+16719899   1 tmp/dt                        10r RECEIVE        1
+16728089   1 tmp/dt                        10r REPLY          16711704
+16732188   1 tmp/dt                        10r REPLY          16728089
+gate 1 before 16728089 0 0
+2 attempt=1 gate=after effects=1
+16711704   1 tmp/dt                        10r CONDVAR        (0x23025f30c0)
+16711704   2 tmp/dt                        10r RECEIVE        2
+16719899   1 tmp/dt                        10r RECEIVE        1
+16728089   1 tmp/dt                        10r REPLY          16711704
+16732188   1 tmp/dt                        10r REPLY          16728089
+stale step rejected
+gate 1 after 16728089 1 1
+result 1 3 1
+restart 16793626
+3 attempt=2 gate=before effects=1
+16711704   1 tmp/dt                        10r CONDVAR        (0x23025f30c0)
+16711704   2 tmp/dt                        10r RECEIVE        2
+16719899   1 tmp/dt                        10r RECEIVE        1
+16732188   1 tmp/dt                        10r REPLY          16793626
+16793626   1 tmp/dt                        10r REPLY          16711704
+gate 2 before 16793626 1 0
+4 attempt=2 gate=after effects=2
+16711704   1 tmp/dt                        10r CONDVAR        (0x23025f30c0)
+16711704   2 tmp/dt                        10r RECEIVE        2
+16719899   1 tmp/dt                        10r RECEIVE        1
+16732188   1 tmp/dt                        10r REPLY          16793626
+16793626   1 tmp/dt                        10r REPLY          16711704
+gate 2 after 16793626 2 0
+result 2 0 2
+end 2
