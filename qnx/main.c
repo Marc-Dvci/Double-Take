@@ -52,7 +52,7 @@ static void reply(int rc, endpoint peer, int op) {
 }
 
 /* Both edges must be visible to the kernel while the worker is parked. */
-static void blocked(int pid, int on) {
+static void blocked(int pid, int on, int state) {
     char path[64];
     snprintf(path, sizeof path, "/proc/%d/as", pid);
     int fd = open(path, O_RDONLY);
@@ -60,10 +60,44 @@ static void blocked(int pid, int on) {
     procfs_status s = {.tid = 1};
     int status = devctl(fd, DCMD_PROC_TIDSTATUS, &s, sizeof s, NULL);
     CHECK(close(fd) == 0);
-    if (status || s.state != STATE_REPLY || s.blocked.connect.pid != on) {
+    if (status || s.state != state || s.blocked.connect.pid != on) {
         fprintf(stderr, "pid=%d status=%d state=%d peer=%d expected=%d\n",
                 pid, status, s.state, s.blocked.connect.pid, on);
         exit(2);
+    }
+}
+
+/* Hold the device in its READY call until both duplicate requests are
+ * queued. Neither sender can complete before the other starts. */
+static void contest(char **argv, endpoint sensor, int token) {
+    char pid[24], channel[24];
+    snprintf(pid, sizeof pid, "%d", sensor.pid);
+    snprintf(channel, sizeof channel, "%d", sensor.chid);
+    int children[2];
+    for (int i = 0; i < 2; ++i) {
+        int p = spawnl(P_NOWAIT, argv[0], argv[0], "submit", pid, channel, NULL);
+        CHECK(p > 0);
+        children[i] = p;
+        /* Wait on an observed state, never infer it from elapsed time. */
+        char path[64];
+        snprintf(path, sizeof path, "/proc/%d/as", p);
+        int fd = open(path, O_RDONLY);
+        CHECK(fd >= 0);
+        procfs_status s = {.tid = 1};
+        for (int j = 0; j < 2000; ++j) {
+            CHECK(devctl(fd, DCMD_PROC_TIDSTATUS, &s, sizeof s, NULL) == 0);
+            if (s.state == STATE_SEND && s.blocked.connect.pid == sensor.pid) break;
+            usleep(1000);
+        }
+        CHECK(close(fd) == 0);
+        blocked(p, sensor.pid, STATE_SEND);
+    }
+    printf("queued %d %d %d\n", children[0], children[1], sensor.pid);
+    reply(token, sensor, 0);
+    for (int i = 0; i < 2; ++i) {
+        int status;
+        CHECK(waitpid(children[i], &status, 0) == children[i]);
+        CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 0);
     }
 }
 
@@ -95,8 +129,17 @@ static void run(char **argv) {
     int rc = receive(&m, &sender);
     CHECK(sender == dp && m.op == READY && m.peer.pid == dp);
     endpoint sensor = m.peer;
-    reply(rc, sensor, 0);
     int dev = dt_connect(sensor);
+    if (!strcmp(argv[3], "concurrent")) {
+        contest(argv, sensor, rc);
+        int effects = count(dev);
+        dt_call(dev, (message){.op = QUIT, .id = order});
+        reap(dp);
+        CHECK(ham_disconnect(0) == 0);
+        printf("end %d\n", effects);
+        return;
+    }
+    reply(rc, sensor, 0);
     CHECK(count(dev) == 0);
     int first = spawnl(P_NOWAIT, argv[0], argv[0], "server", parent, channel, NULL);
     CHECK(first > 0);
@@ -135,8 +178,8 @@ static void run(char **argv) {
                 CHECK(sender == server.pid && !crashed && m.id == order);
                 CHECK(m.op == BEFORE || m.op == AFTER);
                 const char *name = m.op == BEFORE ? "before" : "after";
-                blocked(cp, server.pid);
-                blocked(server.pid, director);
+                blocked(cp, server.pid, STATE_REPLY);
+                blocked(server.pid, director, STATE_REPLY);
                 crashed = cut && !strcmp(cut, name);
                 printf("gate %d %s %d %d %d\n", attempt, name, server.pid, count(dev), crashed);
                 if (crashed) cut = strtok_r(NULL, "+", &save);
@@ -159,6 +202,7 @@ static void run(char **argv) {
     if (!strcmp(argv[2], "keyed")) {
         CHECK(dt_call(dev, (message){.op = APPLY, .id = order, .payload = 2}).value == -1);
         CHECK(count(dev) == effects);
+        puts("conflict rejected");
     }
     dt_call(dev, (message){.op = QUIT, .id = order});
     reap(dp);
@@ -169,6 +213,11 @@ static void run(char **argv) {
 int main(int argc, char **argv) {
     alarm(30);
     setvbuf(stdout, NULL, _IOLBF, 0);
+    if (argc == 4 && !strcmp(argv[1], "submit")) {
+        int dev = dt_connect((endpoint){atoi(argv[2]), atoi(argv[3])});
+        CHECK(dt_call(dev, (message){.op = APPLY, .id = order, .payload = 1}).value > 0);
+        return 0;
+    }
     if (argc >= 4 && (!strcmp(argv[1], "server") || !strcmp(argv[1], "client") || !strcmp(argv[1], "device"))) {
         int c = dt_connect((endpoint){atoi(argv[2]), atoi(argv[3])});
         if (!strcmp(argv[1], "server")) service(c);
@@ -182,6 +231,18 @@ int main(int argc, char **argv) {
         (strcmp(argv[2], "blind") && strcmp(argv[2], "stop") && strcmp(argv[2], "keyed"))) {
         fprintf(stderr, "usage: /tmp/dt duck|print blind|stop|keyed none|before|after|after+before\n");
         return 2;
+    }
+    if (strcmp(argv[3], "none") && strcmp(argv[3], "concurrent")) {
+        const char *p = argv[3];
+        int n = 0;
+        for (;;) {
+            if (++n > 4 || (n > 1 && !strcmp(argv[2], "stop"))) return 2;
+            if (!strncmp(p, "before", 6)) p += 6;
+            else if (!strncmp(p, "after", 5)) p += 5;
+            else return 2;
+            if (!*p) break;
+            if (*p++ != '+') return 2;
+        }
     }
     run(argv);
     return 0;
