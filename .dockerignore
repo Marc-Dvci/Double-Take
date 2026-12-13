@@ -8,4 +8,5 @@
 !web/*.js
 !evidence/
 !evidence/qnx.txt
+!evidence/matrix.txt
 **/__pycache__/

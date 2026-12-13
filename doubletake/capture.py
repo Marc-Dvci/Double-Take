@@ -13,6 +13,8 @@ def validate(case):
     fixture, policy, cut = case
     if fixture not in FIXTURES or policy not in POLICIES:
         raise ValueError("unknown fixture or policy")
+    if policy == "stop" and cut == "concurrent":
+        raise ValueError("the concurrent probe requires a retry policy")
     if cut not in ("concurrent", "none"):
         parts = cut.split("+")
         if len(parts) > (1 if policy == "stop" else 4) or any(

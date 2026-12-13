@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Double Take | Retry order</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <style>
+      .grids {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 36px;
+        margin-block: 16px 27px;
+      }
+      table {
+        width: 100%;
+        border-spacing: 4px;
+        text-align: center;
+        font: 600 16px var(--mono);
+      }
+      th {
+        color: #bec6cf;
+        font-size: 13px;
+        font-weight: 400;
+        padding: 9px 0;
+      }
+      th[scope="row"] {
+        letter-spacing: 4px;
+        color: white;
+        font-size: 16px;
+      }
+      td a {
+        display: block;
+        color: #a6f2d8;
+        background: #163931;
+        padding: 13px 0;
+        border-radius: 4px;
+        text-decoration: none;
+      }
+      td a.fail {
+        background: #71372e;
+        color: #ffe1d8;
+      }
+      td a:hover,
+      td a:focus-visible {
+        outline: 2px solid var(--y);
+      }
+      caption {
+        text-align: left;
+        font:
+          600 21px "Segoe UI",
+          sans-serif;
+        letter-spacing: -0.4px;
+        margin-bottom: 12px;
+      }
+      caption span {
+        float: right;
+        font: 16px var(--mono);
+        line-height: 28px;
+      }
+      p {
+        font-size: 16px;
+      }
+      .key {
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 900px) {
+        .grids {
+          grid-template-columns: 1fr;
+        }
+        td a {
+          padding: 10px 0;
+        }
+        th,
+        th[scope="row"] {
+          font-size: 11px;
+        }
+        caption {
+          font-size: 16px;
+        }
+        caption span {
+          font-size: 13px;
+        }
+        table {
+          border-spacing: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="yellow">❯❯</span> Double Take</div>
+      <a href="/lab">Workbench ↗</a>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <div class="micro yellow">Recorded QNX 8.0 · 96 trials</div>
+          <h1>Two orders. Six ways to retry.</h1>
+          <p>
+            Each ID appears twice. The service fails on the first attempt for A
+            and B. Each retry completes.
+          </p>
+        </div>
+        <label style="max-width: 210px"
+          >Device<select id="pick">
+            <option value="duck">Dispenser</option>
+            <option value="print">Label queue</option>
+          </select></label
+        >
+      </section>
+      <p>
+        Columns show when A and B lost the service relative to the effect. Each
+        cell counts the final effects.
+      </p>
+      <div id="grids" class="grids"></div>
+      <p class="key">
+        <strong class="ok">2 = one per order</strong> &nbsp; · &nbsp;
+        <strong class="bad">3 or 4 = duplicates</strong> &nbsp; · &nbsp; Select
+        a cell to load that schedule into the workbench.
+      </p>
+      <a class="lablink" href="/matrix.txt" download
+        >↓ Download target records</a
+      >
+    </main>
+    <script src="/matrix.js"></script>
+  </body>
+</html>

@@ -41,6 +41,9 @@ def report(raw, out):
     page = (ROOT / "web/index.html").read_text(encoding="utf-8")
     for marker, name in (("/*STYLE*/", "style.css"), ("/*SCRIPT*/", "console.js")):
         page = page.replace(marker, (ROOT / "web" / name).read_text(encoding="utf-8"))
+    page = page.replace(
+        "/*MACHINE*/", (ROOT / "web/machine.js").read_text(encoding="utf-8")
+    )
     page = page.replace("/*DATA*/", json.dumps(data).replace("<", "\\u003c"))
     (out / "index.html").write_text(page, encoding="utf-8")
     print(
@@ -51,7 +54,26 @@ def report(raw, out):
 
 def main(args=None):
     p = argparse.ArgumentParser(description="Test recovery after QNX service loss")
-    p.add_argument("command", choices=["demo", "check", "explore", "replay", "record"])
+    p.add_argument(
+        "command",
+        choices=[
+            "demo",
+            "check",
+            "explore",
+            "replay",
+            "record",
+            "serve",
+            "compare",
+            "matrix",
+        ],
+    )
+    p.add_argument("--plan", type=Path)
+    p.add_argument("--port", type=int, default=8000)
+    p.add_argument(
+        "--container",
+        action="store_true",
+        help="listen on all interfaces in a loopback-published container",
+    )
     p.add_argument("--out", type=Path, default=Path("out"))
     p.add_argument("--session", type=Path, default=RECORD)
     p.add_argument("--host", help="SSH alias of the disposable QNX guest")
@@ -62,6 +84,20 @@ def main(args=None):
     p.add_argument("--policy", choices=["blind", "stop", "keyed"])
     p.add_argument("--cut", help="one schedule, e.g. after+before")
     a = p.parse_args(args)
+    if a.command == "matrix":
+        from .matrix import run_matrix
+
+        return run_matrix(a.host, a.config, a.out)
+    if a.command == "compare":
+        from .workbench import batch
+
+        if not a.plan:
+            p.error("compare requires --plan")
+        return batch(a.plan, a.out, a.host, a.config)
+    if a.command == "serve":
+        from .server import serve
+
+        return serve(a.port, a.host, a.config, a.container)
     if a.command in ("demo", "check"):
         result = report(a.session.read_text(encoding="ascii"), a.out)
         return result if a.command == "check" else 0
@@ -103,7 +139,7 @@ def main(args=None):
 def cli():
     try:
         return main()
-    except (OSError, ValueError, subprocess.SubprocessError) as e:
+    except (OSError, EOFError, ValueError, subprocess.SubprocessError) as e:
         print("Inconclusive:", e, file=sys.stderr)
         return 2
 
