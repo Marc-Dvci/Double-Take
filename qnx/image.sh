@@ -13,9 +13,10 @@ cat >local/snippets/system_files.custom <<'EOF'
 lib/libham.so.2=usr/lib/libham.so.2
 EOF
 cat >local/snippets/post_start.custom <<'EOF'
-echo "Starting Double Take test services"
-ln -sPf /system/bin/sshd-auth /usr/libexec/sshd-auth
-STARTU_P(sshd_t,__SSHD_ID__) /system/bin/sshd -f /system/etc/ssh/sshd_config
+if [ ! -x /usr/libexec/sshd-auth ]; then
+  ln -sPf /system/bin/sshd-auth /usr/libexec/sshd-auth
+  STARTU_P(sshd_t,__SSHD_ID__) /system/bin/sshd -f /system/etc/ssh/sshd_config
+fi
 START_P(ham_t) /system/bin/ham
 waitfor /proc/ham 10
 EOF

@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/neutrino.h>
+#include <sys/trace.h>
 #include <unistd.h>
 
 void dt_fail(const char *where) {
@@ -23,6 +24,7 @@ message dt_call(int c, message m) {
 }
 
 void dt_checkpoint(int director, int op, int id) {
+    TraceEvent(_NTO_TRACE_INSERTSUSEREVENT, 481, id, op);
     message action = dt_call(director, (message){.op = op, .id = id});
     if (action.op == CRASH) {
         /* No PID comes from the test script. Only this worker can die. */

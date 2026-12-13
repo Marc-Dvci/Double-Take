@@ -53,7 +53,7 @@ ${repeat(
   n,
   (
     i,
-  ) => `<g transform="translate(${305 + (i - (n - 1) / 2) * 139 * scale} 165) scale(${scale})"><g class="${fresh && i === 0 ? "arrive" : ""}">
+  ) => `<g transform="translate(${305 + (i - (n - 1) / 2) * 139 * scale} 165) scale(${scale})"><g style="--feed:${(98-305+(n-1)/2*139*scale)/scale}px" class="${fresh && i === 0 ? "arrive" : ""}">
 <ellipse cy="-2" rx="61" ry="5" fill="#101214" opacity=".65"/>
 ${
   print

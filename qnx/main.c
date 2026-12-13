@@ -14,6 +14,8 @@
 void device(int, int, int);
 void client(int, int, int);
 void service(int);
+void dt_control_start(void);
+int dt_decide(int, const char *, int);
 static char entity[40];
 static int attached;
 static int chid;
@@ -21,7 +23,8 @@ static const int order = 481;
 
 static void detach(void) {
     if (attached) {
-        if (ham_detach_name(0, entity, 0) < 0) perror("ham_detach_name");
+        if (ham_detach_name(0, entity, 0) < 0)
+            perror("ham_detach_name");
         attached = 0;
     }
 }
@@ -61,8 +64,8 @@ static void blocked(int pid, int on, int state) {
     int status = devctl(fd, DCMD_PROC_TIDSTATUS, &s, sizeof s, NULL);
     CHECK(close(fd) == 0);
     if (status || s.state != state || s.blocked.connect.pid != on) {
-        fprintf(stderr, "pid=%d status=%d state=%d peer=%d expected=%d\n",
-                pid, status, s.state, s.blocked.connect.pid, on);
+        fprintf(stderr, "pid=%d status=%d state=%d peer=%d expected=%d\n", pid, status, s.state,
+                s.blocked.connect.pid, on);
         exit(2);
     }
 }
@@ -86,7 +89,8 @@ static void contest(char **argv, endpoint sensor, int token) {
         procfs_status s = {.tid = 1};
         for (int j = 0; j < 2000; ++j) {
             CHECK(devctl(fd, DCMD_PROC_TIDSTATUS, &s, sizeof s, NULL) == 0);
-            if (s.state == STATE_SEND && s.blocked.connect.pid == sensor.pid) break;
+            if (s.state == STATE_SEND && s.blocked.connect.pid == sensor.pid)
+                break;
             usleep(1000);
         }
         CHECK(close(fd) == 0);
@@ -101,9 +105,7 @@ static void contest(char **argv, endpoint sensor, int token) {
     }
 }
 
-static int count(int dev) {
-    return dt_call(dev, (message){.op = COUNT, .id = order}).value;
-}
+static int count(int dev) { return dt_call(dev, (message){.op = COUNT, .id = order}).value; }
 
 static void reap(int pid) {
     int status;
@@ -113,7 +115,8 @@ static void reap(int pid) {
 static void run(char **argv) {
     char parent[24], channel[24], line[256];
     char *save;
-    char *cut = strcmp(argv[3], "none") ? strtok_r(argv[3], "+", &save) : NULL;
+    int manual = !strcmp(argv[3], "manual");
+    char *cut = !manual && strcmp(argv[3], "none") ? strtok_r(argv[3], "+", &save) : NULL;
     int director = getpid();
     snprintf(entity, sizeof entity, "dt%d", director);
     snprintf(parent, sizeof parent, "%d", director);
@@ -122,6 +125,8 @@ static void run(char **argv) {
     CHECK(snprintf(line, sizeof line, "%s server %s %s", argv[0], parent, channel) < (int)sizeof line);
     CHECK(ham_connect(0) == 0);
     atexit(detach);
+    if (manual)
+        dt_control_start();
     int dp = spawnl(P_NOWAIT, argv[0], argv[0], "device", parent, channel, argv[1], argv[2], NULL);
     CHECK(dp > 0);
     int sender;
@@ -180,14 +185,18 @@ static void run(char **argv) {
                 const char *name = m.op == BEFORE ? "before" : "after";
                 blocked(cp, server.pid, STATE_REPLY);
                 blocked(server.pid, director, STATE_REPLY);
-                crashed = cut && !strcmp(cut, name);
-                printf("gate %d %s %d %d %d\n", attempt, name, server.pid, count(dev), crashed);
-                if (crashed) cut = strtok_r(NULL, "+", &save);
+                int effects = count(dev);
+                crashed = manual ? dt_decide(attempt, name, effects) : cut && !strcmp(cut, name);
+                CHECK(!crashed || attempt <= 4);
+                printf("gate %d %s %d %d %d\n", attempt, name, server.pid, effects, crashed);
+                if (crashed && !manual)
+                    cut = strtok_r(NULL, "+", &save);
                 reply(rc, sensor, crashed ? CRASH : 0);
             }
         }
         reply(pending, server, retry ? 0 : QUIT);
-        if (!retry) break;
+        if (!retry)
+            break;
         CHECK(++attempt <= 5);
     }
     CHECK(!cut);
@@ -197,7 +206,8 @@ static void run(char **argv) {
     dt_call(live, (message){.op = QUIT});
     int status;
     CHECK(waitpid(first, &status, 0) == first);
-    if (first != server.pid) CHECK(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL);
+    if (first != server.pid)
+        CHECK(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL);
     int effects = count(dev);
     if (!strcmp(argv[2], "keyed")) {
         CHECK(dt_call(dev, (message){.op = APPLY, .id = order, .payload = 2}).value == -1);
@@ -218,30 +228,47 @@ int main(int argc, char **argv) {
         CHECK(dt_call(dev, (message){.op = APPLY, .id = order, .payload = 1}).value > 0);
         return 0;
     }
-    if (argc >= 4 && (!strcmp(argv[1], "server") || !strcmp(argv[1], "client") || !strcmp(argv[1], "device"))) {
+    if (argc >= 4 &&
+        (!strcmp(argv[1], "server") || !strcmp(argv[1], "client") || !strcmp(argv[1], "device"))) {
         int c = dt_connect((endpoint){atoi(argv[2]), atoi(argv[3])});
-        if (!strcmp(argv[1], "server")) service(c);
-        else if (argc == 5) client(c, !strcmp(argv[4], "stop"), order);
-        else if (argc == 6) device(c, !strcmp(argv[4], "print"), !strcmp(argv[5], "keyed"));
-        else return 2;
+        if (!strcmp(argv[1], "server"))
+            service(c);
+        else if (argc == 5)
+            client(c, !strcmp(argv[4], "stop"), order);
+        else if (argc == 6)
+            device(c, !strcmp(argv[4], "print"), !strcmp(argv[5], "keyed"));
+        else
+            return 2;
         return 0;
     }
-    if (argc != 4 || argv[0][0] != '/' || strspn(argv[0], "/.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != strlen(argv[0]) ||
+    if (argc != 4 || argv[0][0] != '/' ||
+        strspn(argv[0], "/.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") !=
+            strlen(argv[0]) ||
         (strcmp(argv[1], "duck") && strcmp(argv[1], "print")) ||
         (strcmp(argv[2], "blind") && strcmp(argv[2], "stop") && strcmp(argv[2], "keyed"))) {
-        fprintf(stderr, "usage: /tmp/dt duck|print blind|stop|keyed none|before|after|after+before\n");
+        fprintf(
+            stderr,
+            "usage: /tmp/dt duck|print blind|stop|keyed none|before|after|after+before|concurrent|manual\n");
         return 2;
     }
-    if (strcmp(argv[3], "none") && strcmp(argv[3], "concurrent")) {
+    if (!strcmp(argv[3], "manual"))
+        alarm(510);
+    if (strcmp(argv[3], "manual") && strcmp(argv[3], "none") && strcmp(argv[3], "concurrent")) {
         const char *p = argv[3];
         int n = 0;
         for (;;) {
-            if (++n > 4 || (n > 1 && !strcmp(argv[2], "stop"))) return 2;
-            if (!strncmp(p, "before", 6)) p += 6;
-            else if (!strncmp(p, "after", 5)) p += 5;
-            else return 2;
-            if (!*p) break;
-            if (*p++ != '+') return 2;
+            if (++n > 4 || (n > 1 && !strcmp(argv[2], "stop")))
+                return 2;
+            if (!strncmp(p, "before", 6))
+                p += 6;
+            else if (!strncmp(p, "after", 5))
+                p += 5;
+            else
+                return 2;
+            if (!*p)
+                break;
+            if (*p++ != '+')
+                return 2;
         }
     }
     run(argv);
