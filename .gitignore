@@ -1,0 +1,8 @@
+build/
+out/
+__pycache__/
+.coverage
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.venv/

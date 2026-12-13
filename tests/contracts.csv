@@ -1,0 +1,13 @@
+policy,cut,effects,outcome
+blind,none,1,pass
+blind,before,1,pass
+blind,after,2,duplicate
+stop,before,0,missing
+stop,after,1,unconfirmed
+keyed,before,1,pass
+keyed,after,1,pass
+keyed,none,1,pass
+blind,after+after,3,duplicate
+keyed,after+after,1,pass
+blind,before+after,2,duplicate
+keyed,after+before,1,pass
