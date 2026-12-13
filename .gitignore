@@ -1,4 +1,6 @@
 build/
+.guest/
+node_modules/
 out/
 __pycache__/
 .coverage

@@ -56,7 +56,7 @@ def capture(cases, host, config=None):
             raise ValueError("invalid batch")
         script.extend([f"echo CASE {group} {args}", f"/tmp/dt {args}"])
     script.append("echo COMPLETE")
-    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10"]
+    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20"]
     if config:
         cmd += ["-F", str(config)]
     cmd += [host, "sh"]

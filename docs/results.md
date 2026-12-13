@@ -1,0 +1,52 @@
+# Results
+
+I ran the C programs on QNX OS 8.0.0 x86-64 in QEMU 11.1 with WHPX, two virtual CPUs and 2 GB of RAM. The build used QNX SDP 8.0 and `qcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror -g`. Both session headers include the guest's `cksum` of the binary. Debug paths can change that value on a rebuild.
+
+## What changes with a key
+
+In [the first session](../evidence/qnx.txt), trials 3 and 4 both returned error 3 and then success. The initial services had PIDs 6000666 and 6025242. Their replacements had PIDs 6000668 and 6025244. Trial 4 dispensed twice.
+
+The first 70 trials cover both devices, up to three service losses and 140 restarts. They include a healthy run for each policy and device. The two retry policies also run with two simultaneous submissions per device.
+
+| Policy | Trials | Pass | Duplicate | Missing | Unconfirmed |
+|---|---:|---:|---:|---:|---:|
+| Blind retry | 32 | 8 | 24 | 0 | 0 |
+| Stop on loss | 6 | 2 | 0 | 2 | 2 |
+| Keyed retry | 32 | 32 | 0 | 0 | 0 |
+
+The [second session](../evidence/depth4.txt) covers up to four losses. Each retry policy gets 64 trials. Each device contributes one healthy trial, two queued requests in one trial and 30 crash sequences of length one to four. Blind retry produced 56 duplicates. All 64 keyed trials passed. Stop on loss adds six controls. All 70 schedules common to the two recordings agreed after removing runtime PIDs and the relative order of restart and error notifications.
+
+A pass needs one observed effect and a successful client result. A failure with zero effects is missing. An error with one effect is unconfirmed. A successful response with no effect is a false success. Counts above one are duplicates. A record with missing gates or conflicting observations is inconclusive.
+
+## Finding a pair
+
+I group trials by batch, fixture, policy, order ID and the sequence of client return codes through a failed attempt. Payload 1 is fixed in the client. A pair counts if the two device counts differ at that attempt. I exclude process IDs, elapsed time and later replies. The first 70 trials yielded 400 matches. One trial can belong to many pairs, including at different attempts. A matched pair can still finish correctly under keyed retry.
+
+For each failure the reducer tries shorter subsequences of the crash choices, starting with no crash. It keeps the first recorded trial in the same group with the same fixture, policy and verdict. Twenty failures reduced to one crash after the effect. The reduction covers observed schedules. It makes no claim about arbitrary CPU interleavings.
+
+## Equal trial budget
+
+The other 80 trials use the duck fixture and blind retry. Each of 20 rounds gives each method two restarts. Visiting both gates found a pair in 20 rounds. Sampling the same gates uniformly with replacement using Python seed 481 found a pair in 9. There were 11 draws of before/before, 5 of before/after and 4 of after/before. The probability of drawing both gates in two independent choices is one half. This compares checkpoint selection. It says nothing about wall-clock fault injection or production failure rates.
+
+## Audit
+
+- The [expected outcomes](../tests/contracts.csv) precede the implementation in commit `9145e22`. The [tests](../tests/test_evidence.py) apply all 12 rows to both devices and check the deeper run with a separate counting rule.
+- The [manual run](../evidence/manual.txt) shows both REPLY edges. The director refused a stale command at stop 2. A separate [traceprinter extract](../evidence/kernel.txt) shows user events 2 and 3 around the service replacement. Event 481 carries the command ID and checkpoint. The replacement's parent is HAM, PID 299026.
+- The [negative control](../tests/faulty.c) acknowledged a dispense without recording an effect. The second adapter returned one then zero. The [output](../evidence/faulty.txt) exercises false success and contradictory evidence.
+- I ran 61 host tests with pytest. Coverage.py recorded 237 of 237 statements and 104 of 104 branches across the Python package. Native checks run on the guest. The coverage figures apply only to Python.
+- The [browser run](../tests/browser.py) exercised Chrome 158 at 1440 × 920 and 390 × 844. Axe-core 4.14.1 reported zero violations on the initial view, the evidence dialog and the mobile view. These checks cover those states.
+- I built a fresh source archive and ran the host tests again. A second guest ran the rebuilt binary. The same after-effect schedule produced two effects with blind retry and one with keyed retry.
+- I changed six rules one at a time in a separate copy. The suite caught all six changes. They affected the duplicate threshold, pair comparison, expected error code, subsequence search, count continuity and payload conflict check.
+- I built the Docker image and served the report through Compose on loopback. The HTML, session, JSON and JUnit files matched the local export after normalising line endings.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m coverage run --branch --source doubletake -m pytest -ra --randomly-seed=481
+python -m coverage report -m
+python -m doubletake demo
+python -m playwright install chromium
+npm install --ignore-scripts --no-save axe-core@4.14.1
+python tests/browser.py node_modules/axe-core/axe.min.js
+```
+
+Use `python -m doubletake record --host lab --out out/new` to repeat the first session and `python -m doubletake explore --host lab --depth 4 --out out/deep` for the second. Keep the original recordings for comparison.
