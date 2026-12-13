@@ -1,0 +1,1668 @@
+QNX 8.0.0 x86pcx86_64
+3067130736 63440 /tmp/dt
+CASE main duck blind none
+start 1282072 1286171 1286170 1286169 481
+gate 1 before 1286170 0 0
+gate 1 after 1286170 1 0
+result 1 0 1
+end 1
+CASE main duck blind concurrent
+queued 1306650 1306651 1306649
+end 2
+CASE main duck blind before
+start 1323032 1327131 1327130 1327129 481
+gate 1 before 1327130 0 1
+result 1 3 0
+restart 1327132
+gate 2 before 1327132 0 0
+gate 2 after 1327132 1 0
+result 2 0 1
+end 1
+CASE main duck blind after
+start 1347608 1351707 1351706 1351705 481
+gate 1 before 1351706 0 0
+gate 1 after 1351706 1 1
+result 1 3 1
+restart 1351708
+gate 2 before 1351708 1 0
+gate 2 after 1351708 2 0
+result 2 0 2
+end 2
+CASE main duck blind before+before
+start 1372184 1376283 1376282 1376281 481
+gate 1 before 1376282 0 1
+result 1 3 0
+restart 1376284
+gate 2 before 1376284 0 1
+result 2 3 0
+restart 1380380
+gate 3 before 1380380 0 0
+gate 3 after 1380380 1 0
+result 3 0 1
+end 1
+CASE main duck blind before+after
+start 1400856 1404955 1404954 1404953 481
+gate 1 before 1404954 0 1
+result 1 3 0
+restart 1404956
+gate 2 before 1404956 0 0
+gate 2 after 1404956 1 1
+result 2 3 1
+restart 1409052
+gate 3 before 1409052 1 0
+gate 3 after 1409052 2 0
+result 3 0 2
+end 2
+CASE main duck blind after+before
+start 1429528 1433627 1433626 1433625 481
+gate 1 before 1433626 0 0
+gate 1 after 1433626 1 1
+result 1 3 1
+restart 1433628
+gate 2 before 1433628 1 1
+result 2 3 1
+restart 1437724
+gate 3 before 1437724 1 0
+gate 3 after 1437724 2 0
+result 3 0 2
+end 2
+CASE main duck blind after+after
+start 1458200 1462299 1462298 1462297 481
+gate 1 before 1462298 0 0
+gate 1 after 1462298 1 1
+result 1 3 1
+restart 1462300
+gate 2 before 1462300 1 0
+gate 2 after 1462300 2 1
+result 2 3 2
+restart 1466396
+gate 3 before 1466396 2 0
+gate 3 after 1466396 3 0
+result 3 0 3
+end 3
+CASE main duck blind before+before+before
+start 1486872 1490971 1490970 1490969 481
+gate 1 before 1490970 0 1
+result 1 3 0
+restart 1490972
+gate 2 before 1490972 0 1
+result 2 3 0
+restart 1495068
+gate 3 before 1495068 0 1
+result 3 3 0
+restart 1499164
+gate 4 before 1499164 0 0
+gate 4 after 1499164 1 0
+result 4 0 1
+end 1
+CASE main duck blind before+before+after
+start 1519640 1523739 1523738 1523737 481
+gate 1 before 1523738 0 1
+result 1 3 0
+restart 1523740
+gate 2 before 1523740 0 1
+result 2 3 0
+restart 1527836
+gate 3 before 1527836 0 0
+gate 3 after 1527836 1 1
+result 3 3 1
+restart 1531932
+gate 4 before 1531932 1 0
+gate 4 after 1531932 2 0
+result 4 0 2
+end 2
+CASE main duck blind before+after+before
+start 1552408 1556507 1556506 1556505 481
+gate 1 before 1556506 0 1
+result 1 3 0
+restart 1556508
+gate 2 before 1556508 0 0
+gate 2 after 1556508 1 1
+result 2 3 1
+restart 1560604
+gate 3 before 1560604 1 1
+result 3 3 1
+restart 1564700
+gate 4 before 1564700 1 0
+gate 4 after 1564700 2 0
+result 4 0 2
+end 2
+CASE main duck blind before+after+after
+start 1585176 1589275 1589274 1589273 481
+gate 1 before 1589274 0 1
+result 1 3 0
+restart 1589276
+gate 2 before 1589276 0 0
+gate 2 after 1589276 1 1
+result 2 3 1
+restart 1593372
+gate 3 before 1593372 1 0
+gate 3 after 1593372 2 1
+result 3 3 2
+restart 1597468
+gate 4 before 1597468 2 0
+gate 4 after 1597468 3 0
+result 4 0 3
+end 3
+CASE main duck blind after+before+before
+start 1617944 1622043 1622042 1622041 481
+gate 1 before 1622042 0 0
+gate 1 after 1622042 1 1
+result 1 3 1
+restart 1622044
+gate 2 before 1622044 1 1
+result 2 3 1
+restart 1626140
+gate 3 before 1626140 1 1
+result 3 3 1
+restart 1626141
+gate 4 before 1626141 1 0
+gate 4 after 1626141 2 0
+result 4 0 2
+end 2
+CASE main duck blind after+before+after
+start 1650712 1654811 1654810 1654809 481
+gate 1 before 1654810 0 0
+gate 1 after 1654810 1 1
+result 1 3 1
+restart 1654812
+gate 2 before 1654812 1 1
+result 2 3 1
+restart 1658908
+gate 3 before 1658908 1 0
+gate 3 after 1658908 2 1
+result 3 3 2
+restart 1663004
+gate 4 before 1663004 2 0
+gate 4 after 1663004 3 0
+result 4 0 3
+end 3
+CASE main duck blind after+after+before
+start 1683480 1687579 1687578 1687577 481
+gate 1 before 1687578 0 0
+gate 1 after 1687578 1 1
+result 1 3 1
+restart 1687580
+gate 2 before 1687580 1 0
+gate 2 after 1687580 2 1
+result 2 3 2
+restart 1691676
+gate 3 before 1691676 2 1
+result 3 3 2
+restart 1695772
+gate 4 before 1695772 2 0
+gate 4 after 1695772 3 0
+result 4 0 3
+end 3
+CASE main duck blind after+after+after
+start 1716248 1720347 1720346 1720345 481
+gate 1 before 1720346 0 0
+gate 1 after 1720346 1 1
+result 1 3 1
+restart 1720348
+gate 2 before 1720348 1 0
+gate 2 after 1720348 2 1
+result 2 3 2
+restart 1724444
+gate 3 before 1724444 2 0
+gate 3 after 1724444 3 1
+result 3 3 3
+restart 1728540
+gate 4 before 1728540 3 0
+gate 4 after 1728540 4 0
+result 4 0 4
+end 4
+CASE main duck keyed none
+start 1749016 1753115 1753114 1753113 481
+gate 1 before 1753114 0 0
+gate 1 after 1753114 1 0
+result 1 0 1
+conflict rejected
+end 1
+CASE main duck keyed concurrent
+queued 1773594 1773595 1773593
+end 1
+CASE main duck keyed before
+start 1789976 1794075 1794074 1794073 481
+gate 1 before 1794074 0 1
+result 1 3 0
+restart 1794076
+gate 2 before 1794076 0 0
+gate 2 after 1794076 1 0
+result 2 0 1
+conflict rejected
+end 1
+CASE main duck keyed after
+start 1814552 1818651 1818650 1818649 481
+gate 1 before 1818650 0 0
+gate 1 after 1818650 1 1
+result 1 3 1
+restart 1818652
+gate 2 before 1818652 1 0
+gate 2 after 1818652 1 0
+result 2 0 1
+conflict rejected
+end 1
+CASE main duck keyed before+before
+start 1839128 1843227 1843226 1843225 481
+gate 1 before 1843226 0 1
+result 1 3 0
+restart 1843228
+gate 2 before 1843228 0 1
+result 2 3 0
+restart 1847324
+gate 3 before 1847324 0 0
+gate 3 after 1847324 1 0
+result 3 0 1
+conflict rejected
+end 1
+CASE main duck keyed before+after
+start 1867800 1871899 1871898 1871897 481
+gate 1 before 1871898 0 1
+result 1 3 0
+restart 1871900
+gate 2 before 1871900 0 0
+gate 2 after 1871900 1 1
+result 2 3 1
+restart 1875996
+gate 3 before 1875996 1 0
+gate 3 after 1875996 1 0
+result 3 0 1
+conflict rejected
+end 1
+CASE main duck keyed after+before
+start 1896472 1900571 1900570 1900569 481
+gate 1 before 1900570 0 0
+gate 1 after 1900570 1 1
+result 1 3 1
+restart 1900572
+gate 2 before 1900572 1 1
+result 2 3 1
+restart 1904668
+gate 3 before 1904668 1 0
+gate 3 after 1904668 1 0
+result 3 0 1
+conflict rejected
+end 1
+CASE main duck keyed after+after
+start 1925144 1929243 1929242 1929241 481
+gate 1 before 1929242 0 0
+gate 1 after 1929242 1 1
+result 1 3 1
+restart 1929244
+gate 2 before 1929244 1 0
+gate 2 after 1929244 1 1
+result 2 3 1
+restart 1933340
+gate 3 before 1933340 1 0
+gate 3 after 1933340 1 0
+result 3 0 1
+conflict rejected
+end 1
+CASE main duck keyed before+before+before
+start 1953816 1957915 1957914 1957913 481
+gate 1 before 1957914 0 1
+result 1 3 0
+restart 1957916
+gate 2 before 1957916 0 1
+result 2 3 0
+restart 1962012
+gate 3 before 1962012 0 1
+result 3 3 0
+restart 1966108
+gate 4 before 1966108 0 0
+gate 4 after 1966108 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main duck keyed before+before+after
+start 1986584 1990683 1990682 1990681 481
+gate 1 before 1990682 0 1
+result 1 3 0
+restart 1990684
+gate 2 before 1990684 0 1
+result 2 3 0
+restart 1994780
+gate 3 before 1994780 0 0
+gate 3 after 1994780 1 1
+result 3 3 1
+restart 1998876
+gate 4 before 1998876 1 0
+gate 4 after 1998876 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main duck keyed before+after+before
+start 2019352 2023451 2023450 2023449 481
+gate 1 before 2023450 0 1
+result 1 3 0
+restart 2023452
+gate 2 before 2023452 0 0
+gate 2 after 2023452 1 1
+result 2 3 1
+restart 2027548
+gate 3 before 2027548 1 1
+result 3 3 1
+restart 2031644
+gate 4 before 2031644 1 0
+gate 4 after 2031644 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main duck keyed before+after+after
+start 2052120 2056219 2056218 2056217 481
+gate 1 before 2056218 0 1
+result 1 3 0
+restart 2056220
+gate 2 before 2056220 0 0
+gate 2 after 2056220 1 1
+result 2 3 1
+restart 2060316
+gate 3 before 2060316 1 0
+gate 3 after 2060316 1 1
+result 3 3 1
+restart 2064412
+gate 4 before 2064412 1 0
+gate 4 after 2064412 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main duck keyed after+before+before
+start 2084888 2088987 2088986 2088985 481
+gate 1 before 2088986 0 0
+gate 1 after 2088986 1 1
+result 1 3 1
+restart 2088988
+gate 2 before 2088988 1 1
+result 2 3 1
+restart 2093084
+gate 3 before 2093084 1 1
+result 3 3 1
+restart 2097180
+gate 4 before 2097180 1 0
+gate 4 after 2097180 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main duck keyed after+before+after
+start 2117656 2121755 2121754 2121753 481
+gate 1 before 2121754 0 0
+gate 1 after 2121754 1 1
+result 1 3 1
+restart 2121756
+gate 2 before 2121756 1 1
+result 2 3 1
+restart 2125852
+gate 3 before 2125852 1 0
+gate 3 after 2125852 1 1
+result 3 3 1
+restart 2129948
+gate 4 before 2129948 1 0
+gate 4 after 2129948 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main duck keyed after+after+before
+start 2150424 2154523 2154522 2154521 481
+gate 1 before 2154522 0 0
+gate 1 after 2154522 1 1
+result 1 3 1
+restart 2154524
+gate 2 before 2154524 1 0
+gate 2 after 2154524 1 1
+result 2 3 1
+restart 2158620
+gate 3 before 2158620 1 1
+result 3 3 1
+restart 2162716
+gate 4 before 2162716 1 0
+gate 4 after 2162716 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main duck keyed after+after+after
+start 2183192 2187291 2187290 2187289 481
+gate 1 before 2187290 0 0
+gate 1 after 2187290 1 1
+result 1 3 1
+restart 2187292
+gate 2 before 2187292 1 0
+gate 2 after 2187292 1 1
+result 2 3 1
+restart 2191388
+gate 3 before 2191388 1 0
+gate 3 after 2191388 1 1
+result 3 3 1
+restart 2195484
+gate 4 before 2195484 1 0
+gate 4 after 2195484 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main duck stop none
+start 2215960 2220059 2220058 2220057 481
+gate 1 before 2220058 0 0
+gate 1 after 2220058 1 0
+result 1 0 1
+end 1
+CASE main duck stop before
+start 2236440 2240539 2240538 2240537 481
+gate 1 before 2240538 0 1
+result 1 3 0
+restart 2240540
+end 0
+CASE main duck stop after
+start 2261016 2265115 2265114 2265113 481
+gate 1 before 2265114 0 0
+gate 1 after 2265114 1 1
+result 1 3 1
+restart 2265116
+end 1
+CASE main print blind none
+start 2285592 2289691 2289690 2289689 481
+gate 1 before 2289690 0 0
+gate 1 after 2289690 1 0
+result 1 0 1
+end 1
+CASE main print blind concurrent
+queued 2310170 2310171 2310169
+end 2
+CASE main print blind before
+start 2326552 2330651 2330650 2330649 481
+gate 1 before 2330650 0 1
+result 1 3 0
+restart 2330652
+gate 2 before 2330652 0 0
+gate 2 after 2330652 1 0
+result 2 0 1
+end 1
+CASE main print blind after
+start 2351128 2355227 2355226 2355225 481
+gate 1 before 2355226 0 0
+gate 1 after 2355226 1 1
+result 1 3 1
+restart 2355228
+gate 2 before 2355228 1 0
+gate 2 after 2355228 2 0
+result 2 0 2
+end 2
+CASE main print blind before+before
+start 2375704 2379803 2379802 2379801 481
+gate 1 before 2379802 0 1
+result 1 3 0
+restart 2379804
+gate 2 before 2379804 0 1
+result 2 3 0
+restart 2383900
+gate 3 before 2383900 0 0
+gate 3 after 2383900 1 0
+result 3 0 1
+end 1
+CASE main print blind before+after
+start 2404376 2408475 2408474 2408473 481
+gate 1 before 2408474 0 1
+result 1 3 0
+restart 2408476
+gate 2 before 2408476 0 0
+gate 2 after 2408476 1 1
+result 2 3 1
+restart 2412572
+gate 3 before 2412572 1 0
+gate 3 after 2412572 2 0
+result 3 0 2
+end 2
+CASE main print blind after+before
+start 2433048 2437147 2437146 2437145 481
+gate 1 before 2437146 0 0
+gate 1 after 2437146 1 1
+result 1 3 1
+restart 2437148
+gate 2 before 2437148 1 1
+result 2 3 1
+restart 2441244
+gate 3 before 2441244 1 0
+gate 3 after 2441244 2 0
+result 3 0 2
+end 2
+CASE main print blind after+after
+start 2461720 2465819 2465818 2465817 481
+gate 1 before 2465818 0 0
+gate 1 after 2465818 1 1
+result 1 3 1
+restart 2465820
+gate 2 before 2465820 1 0
+gate 2 after 2465820 2 1
+result 2 3 2
+restart 2469916
+gate 3 before 2469916 2 0
+gate 3 after 2469916 3 0
+result 3 0 3
+end 3
+CASE main print blind before+before+before
+start 2490392 2494491 2494490 2494489 481
+gate 1 before 2494490 0 1
+result 1 3 0
+restart 2494492
+gate 2 before 2494492 0 1
+result 2 3 0
+restart 2498588
+gate 3 before 2498588 0 1
+result 3 3 0
+restart 2498589
+gate 4 before 2498589 0 0
+gate 4 after 2498589 1 0
+result 4 0 1
+end 1
+CASE main print blind before+before+after
+start 2523160 2527259 2527258 2527257 481
+gate 1 before 2527258 0 1
+result 1 3 0
+restart 2527260
+gate 2 before 2527260 0 1
+result 2 3 0
+restart 2531356
+gate 3 before 2531356 0 0
+gate 3 after 2531356 1 1
+result 3 3 1
+restart 2535452
+gate 4 before 2535452 1 0
+gate 4 after 2535452 2 0
+result 4 0 2
+end 2
+CASE main print blind before+after+before
+start 2555928 2560027 2560026 2560025 481
+gate 1 before 2560026 0 1
+result 1 3 0
+restart 2560028
+gate 2 before 2560028 0 0
+gate 2 after 2560028 1 1
+result 2 3 1
+restart 2564124
+gate 3 before 2564124 1 1
+result 3 3 1
+restart 2568220
+gate 4 before 2568220 1 0
+gate 4 after 2568220 2 0
+result 4 0 2
+end 2
+CASE main print blind before+after+after
+start 2588696 2592795 2592794 2592793 481
+gate 1 before 2592794 0 1
+result 1 3 0
+restart 2592796
+gate 2 before 2592796 0 0
+gate 2 after 2592796 1 1
+result 2 3 1
+restart 2596892
+gate 3 before 2596892 1 0
+gate 3 after 2596892 2 1
+result 3 3 2
+restart 2600988
+gate 4 before 2600988 2 0
+gate 4 after 2600988 3 0
+result 4 0 3
+end 3
+CASE main print blind after+before+before
+start 2621464 2625563 2625562 2625561 481
+gate 1 before 2625562 0 0
+gate 1 after 2625562 1 1
+result 1 3 1
+restart 2625564
+gate 2 before 2625564 1 1
+result 2 3 1
+restart 2629660
+gate 3 before 2629660 1 1
+result 3 3 1
+restart 2633756
+gate 4 before 2633756 1 0
+gate 4 after 2633756 2 0
+result 4 0 2
+end 2
+CASE main print blind after+before+after
+start 2654232 2658331 2658330 2658329 481
+gate 1 before 2658330 0 0
+gate 1 after 2658330 1 1
+result 1 3 1
+restart 2658332
+gate 2 before 2658332 1 1
+result 2 3 1
+restart 2662428
+gate 3 before 2662428 1 0
+gate 3 after 2662428 2 1
+result 3 3 2
+restart 2666524
+gate 4 before 2666524 2 0
+gate 4 after 2666524 3 0
+result 4 0 3
+end 3
+CASE main print blind after+after+before
+start 2687000 2691099 2691098 2691097 481
+gate 1 before 2691098 0 0
+gate 1 after 2691098 1 1
+result 1 3 1
+restart 2691100
+gate 2 before 2691100 1 0
+gate 2 after 2691100 2 1
+result 2 3 2
+restart 2695196
+gate 3 before 2695196 2 1
+result 3 3 2
+restart 2699292
+gate 4 before 2699292 2 0
+gate 4 after 2699292 3 0
+result 4 0 3
+end 3
+CASE main print blind after+after+after
+start 2719768 2723867 2723866 2723865 481
+gate 1 before 2723866 0 0
+gate 1 after 2723866 1 1
+result 1 3 1
+restart 2723868
+gate 2 before 2723868 1 0
+gate 2 after 2723868 2 1
+result 2 3 2
+restart 2727964
+gate 3 before 2727964 2 0
+gate 3 after 2727964 3 1
+result 3 3 3
+restart 2732060
+gate 4 before 2732060 3 0
+gate 4 after 2732060 4 0
+result 4 0 4
+end 4
+CASE main print keyed none
+start 2752536 2756635 2756634 2756633 481
+gate 1 before 2756634 0 0
+gate 1 after 2756634 1 0
+result 1 0 1
+conflict rejected
+end 1
+CASE main print keyed concurrent
+queued 2777114 2777115 2777113
+end 1
+CASE main print keyed before
+start 2793496 2797595 2797594 2797593 481
+gate 1 before 2797594 0 1
+result 1 3 0
+restart 2797596
+gate 2 before 2797596 0 0
+gate 2 after 2797596 1 0
+result 2 0 1
+conflict rejected
+end 1
+CASE main print keyed after
+start 2818072 2822171 2822170 2822169 481
+gate 1 before 2822170 0 0
+gate 1 after 2822170 1 1
+result 1 3 1
+restart 2822172
+gate 2 before 2822172 1 0
+gate 2 after 2822172 1 0
+result 2 0 1
+conflict rejected
+end 1
+CASE main print keyed before+before
+start 2842648 2846747 2846746 2846745 481
+gate 1 before 2846746 0 1
+result 1 3 0
+restart 2846748
+gate 2 before 2846748 0 1
+result 2 3 0
+restart 2850844
+gate 3 before 2850844 0 0
+gate 3 after 2850844 1 0
+result 3 0 1
+conflict rejected
+end 1
+CASE main print keyed before+after
+start 2871320 2875419 2875418 2875417 481
+gate 1 before 2875418 0 1
+result 1 3 0
+restart 2875420
+gate 2 before 2875420 0 0
+gate 2 after 2875420 1 1
+result 2 3 1
+restart 2879516
+gate 3 before 2879516 1 0
+gate 3 after 2879516 1 0
+result 3 0 1
+conflict rejected
+end 1
+CASE main print keyed after+before
+start 2899992 2904091 2904090 2904089 481
+gate 1 before 2904090 0 0
+gate 1 after 2904090 1 1
+result 1 3 1
+restart 2904092
+gate 2 before 2904092 1 1
+result 2 3 1
+restart 2908188
+gate 3 before 2908188 1 0
+gate 3 after 2908188 1 0
+result 3 0 1
+conflict rejected
+end 1
+CASE main print keyed after+after
+start 2928664 2932763 2932762 2932761 481
+gate 1 before 2932762 0 0
+gate 1 after 2932762 1 1
+result 1 3 1
+restart 2932764
+gate 2 before 2932764 1 0
+gate 2 after 2932764 1 1
+result 2 3 1
+restart 2936860
+gate 3 before 2936860 1 0
+gate 3 after 2936860 1 0
+result 3 0 1
+conflict rejected
+end 1
+CASE main print keyed before+before+before
+start 2957336 2961435 2961434 2961433 481
+gate 1 before 2961434 0 1
+result 1 3 0
+restart 2961436
+gate 2 before 2961436 0 1
+result 2 3 0
+restart 2965532
+gate 3 before 2965532 0 1
+result 3 3 0
+restart 2969628
+gate 4 before 2969628 0 0
+gate 4 after 2969628 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main print keyed before+before+after
+start 2990104 2994203 2994202 2994201 481
+gate 1 before 2994202 0 1
+result 1 3 0
+restart 2994204
+gate 2 before 2994204 0 1
+result 2 3 0
+restart 2998300
+gate 3 before 2998300 0 0
+gate 3 after 2998300 1 1
+result 3 3 1
+restart 3002396
+gate 4 before 3002396 1 0
+gate 4 after 3002396 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main print keyed before+after+before
+start 3022872 3026971 3026970 3026969 481
+gate 1 before 3026970 0 1
+result 1 3 0
+restart 3026972
+gate 2 before 3026972 0 0
+gate 2 after 3026972 1 1
+result 2 3 1
+restart 3031068
+gate 3 before 3031068 1 1
+result 3 3 1
+restart 3035164
+gate 4 before 3035164 1 0
+gate 4 after 3035164 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main print keyed before+after+after
+start 3055640 3059739 3059738 3059737 481
+gate 1 before 3059738 0 1
+result 1 3 0
+restart 3059740
+gate 2 before 3059740 0 0
+gate 2 after 3059740 1 1
+result 2 3 1
+restart 3063836
+gate 3 before 3063836 1 0
+gate 3 after 3063836 1 1
+result 3 3 1
+restart 3067932
+gate 4 before 3067932 1 0
+gate 4 after 3067932 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main print keyed after+before+before
+start 3088408 3092507 3092506 3092505 481
+gate 1 before 3092506 0 0
+gate 1 after 3092506 1 1
+result 1 3 1
+restart 3092508
+gate 2 before 3092508 1 1
+result 2 3 1
+restart 3096604
+gate 3 before 3096604 1 1
+result 3 3 1
+restart 3100700
+gate 4 before 3100700 1 0
+gate 4 after 3100700 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main print keyed after+before+after
+start 3121176 3125275 3125274 3125273 481
+gate 1 before 3125274 0 0
+gate 1 after 3125274 1 1
+result 1 3 1
+restart 3125276
+gate 2 before 3125276 1 1
+result 2 3 1
+restart 3129372
+gate 3 before 3129372 1 0
+gate 3 after 3129372 1 1
+result 3 3 1
+restart 3133468
+gate 4 before 3133468 1 0
+gate 4 after 3133468 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main print keyed after+after+before
+start 3153944 3158043 3158042 3158041 481
+gate 1 before 3158042 0 0
+gate 1 after 3158042 1 1
+result 1 3 1
+restart 3158044
+gate 2 before 3158044 1 0
+gate 2 after 3158044 1 1
+result 2 3 1
+restart 3162140
+gate 3 before 3162140 1 1
+result 3 3 1
+restart 3166236
+gate 4 before 3166236 1 0
+gate 4 after 3166236 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main print keyed after+after+after
+start 3186712 3190811 3190810 3190809 481
+gate 1 before 3190810 0 0
+gate 1 after 3190810 1 1
+result 1 3 1
+restart 3190812
+gate 2 before 3190812 1 0
+gate 2 after 3190812 1 1
+result 2 3 1
+restart 3194908
+gate 3 before 3194908 1 0
+gate 3 after 3194908 1 1
+result 3 3 1
+restart 3199004
+gate 4 before 3199004 1 0
+gate 4 after 3199004 1 0
+result 4 0 1
+conflict rejected
+end 1
+CASE main print stop none
+start 3219480 3223579 3223578 3223577 481
+gate 1 before 3223578 0 0
+gate 1 after 3223578 1 0
+result 1 0 1
+end 1
+CASE main print stop before
+start 3239960 3244059 3244058 3244057 481
+gate 1 before 3244058 0 1
+result 1 3 0
+restart 3244060
+end 0
+CASE main print stop after
+start 3264536 3268635 3268634 3268633 481
+gate 1 before 3268634 0 0
+gate 1 after 3268634 1 1
+result 1 3 1
+restart 3268636
+end 1
+CASE ordered-0 duck blind after
+start 3289112 3293211 3293210 3293209 481
+gate 1 before 3293210 0 0
+gate 1 after 3293210 1 1
+result 1 3 1
+restart 3293212
+gate 2 before 3293212 1 0
+gate 2 after 3293212 2 0
+result 2 0 2
+end 2
+CASE ordered-0 duck blind before
+start 3313688 3317787 3317786 3317785 481
+gate 1 before 3317786 0 1
+result 1 3 0
+restart 3317788
+gate 2 before 3317788 0 0
+gate 2 after 3317788 1 0
+result 2 0 1
+end 1
+CASE random-0 duck blind after
+start 3338264 3342363 3342362 3342361 481
+gate 1 before 3342362 0 0
+gate 1 after 3342362 1 1
+result 1 3 1
+restart 3342364
+gate 2 before 3342364 1 0
+gate 2 after 3342364 2 0
+result 2 0 2
+end 2
+CASE random-0 duck blind before
+start 3362840 3366939 3366938 3366937 481
+gate 1 before 3366938 0 1
+result 1 3 0
+restart 3366940
+gate 2 before 3366940 0 0
+gate 2 after 3366940 1 0
+result 2 0 1
+end 1
+CASE ordered-1 duck blind after
+start 3387416 3391515 3391514 3391513 481
+gate 1 before 3391514 0 0
+gate 1 after 3391514 1 1
+result 1 3 1
+restart 3391516
+gate 2 before 3391516 1 0
+gate 2 after 3391516 2 0
+result 2 0 2
+end 2
+CASE ordered-1 duck blind before
+start 3411992 3416091 3416090 3416089 481
+gate 1 before 3416090 0 1
+result 1 3 0
+restart 3416092
+gate 2 before 3416092 0 0
+gate 2 after 3416092 1 0
+result 2 0 1
+end 1
+CASE random-1 duck blind before
+start 3436568 3440667 3440666 3440665 481
+gate 1 before 3440666 0 1
+result 1 3 0
+restart 3440668
+gate 2 before 3440668 0 0
+gate 2 after 3440668 1 0
+result 2 0 1
+end 1
+CASE random-1 duck blind before
+start 3461144 3465243 3465242 3465241 481
+gate 1 before 3465242 0 1
+result 1 3 0
+restart 3465244
+gate 2 before 3465244 0 0
+gate 2 after 3465244 1 0
+result 2 0 1
+end 1
+CASE ordered-2 duck blind after
+start 3485720 3489819 3489818 3489817 481
+gate 1 before 3489818 0 0
+gate 1 after 3489818 1 1
+result 1 3 1
+restart 3489820
+gate 2 before 3489820 1 0
+gate 2 after 3489820 2 0
+result 2 0 2
+end 2
+CASE ordered-2 duck blind before
+start 3510296 3514395 3514394 3514393 481
+gate 1 before 3514394 0 1
+result 1 3 0
+restart 3514396
+gate 2 before 3514396 0 0
+gate 2 after 3514396 1 0
+result 2 0 1
+end 1
+CASE random-2 duck blind after
+start 3534872 3538971 3538970 3538969 481
+gate 1 before 3538970 0 0
+gate 1 after 3538970 1 1
+result 1 3 1
+restart 3538972
+gate 2 before 3538972 1 0
+gate 2 after 3538972 2 0
+result 2 0 2
+end 2
+CASE random-2 duck blind before
+start 3559448 3563547 3563546 3563545 481
+gate 1 before 3563546 0 1
+result 1 3 0
+restart 3563548
+gate 2 before 3563548 0 0
+gate 2 after 3563548 1 0
+result 2 0 1
+end 1
+CASE ordered-3 duck blind after
+start 3584024 3588123 3588122 3588121 481
+gate 1 before 3588122 0 0
+gate 1 after 3588122 1 1
+result 1 3 1
+restart 3588124
+gate 2 before 3588124 1 0
+gate 2 after 3588124 2 0
+result 2 0 2
+end 2
+CASE ordered-3 duck blind before
+start 3608600 3612699 3612698 3612697 481
+gate 1 before 3612698 0 1
+result 1 3 0
+restart 3612700
+gate 2 before 3612700 0 0
+gate 2 after 3612700 1 0
+result 2 0 1
+end 1
+CASE random-3 duck blind before
+start 3633176 3637275 3637274 3637273 481
+gate 1 before 3637274 0 1
+result 1 3 0
+restart 3637276
+gate 2 before 3637276 0 0
+gate 2 after 3637276 1 0
+result 2 0 1
+end 1
+CASE random-3 duck blind before
+start 3657752 3661851 3661850 3661849 481
+gate 1 before 3661850 0 1
+result 1 3 0
+restart 3661852
+gate 2 before 3661852 0 0
+gate 2 after 3661852 1 0
+result 2 0 1
+end 1
+CASE ordered-4 duck blind after
+start 3682328 3686427 3686426 3686425 481
+gate 1 before 3686426 0 0
+gate 1 after 3686426 1 1
+result 1 3 1
+restart 3686428
+gate 2 before 3686428 1 0
+gate 2 after 3686428 2 0
+result 2 0 2
+end 2
+CASE ordered-4 duck blind before
+start 3706904 3711003 3711002 3711001 481
+gate 1 before 3711002 0 1
+result 1 3 0
+restart 3711004
+gate 2 before 3711004 0 0
+gate 2 after 3711004 1 0
+result 2 0 1
+end 1
+CASE random-4 duck blind before
+start 3731480 3735579 3735578 3735577 481
+gate 1 before 3735578 0 1
+result 1 3 0
+restart 3735580
+gate 2 before 3735580 0 0
+gate 2 after 3735580 1 0
+result 2 0 1
+end 1
+CASE random-4 duck blind after
+start 3756056 3760155 3760154 3760153 481
+gate 1 before 3760154 0 0
+gate 1 after 3760154 1 1
+result 1 3 1
+restart 3760156
+gate 2 before 3760156 1 0
+gate 2 after 3760156 2 0
+result 2 0 2
+end 2
+CASE ordered-5 duck blind after
+start 3780632 3784731 3784730 3784729 481
+gate 1 before 3784730 0 0
+gate 1 after 3784730 1 1
+result 1 3 1
+restart 3784732
+gate 2 before 3784732 1 0
+gate 2 after 3784732 2 0
+result 2 0 2
+end 2
+CASE ordered-5 duck blind before
+start 3805208 3809307 3809306 3809305 481
+gate 1 before 3809306 0 1
+result 1 3 0
+restart 3809308
+gate 2 before 3809308 0 0
+gate 2 after 3809308 1 0
+result 2 0 1
+end 1
+CASE random-5 duck blind before
+start 3829784 3833883 3833882 3833881 481
+gate 1 before 3833882 0 1
+result 1 3 0
+restart 3833884
+gate 2 before 3833884 0 0
+gate 2 after 3833884 1 0
+result 2 0 1
+end 1
+CASE random-5 duck blind before
+start 3854360 3858459 3858458 3858457 481
+gate 1 before 3858458 0 1
+result 1 3 0
+restart 3858460
+gate 2 before 3858460 0 0
+gate 2 after 3858460 1 0
+result 2 0 1
+end 1
+CASE ordered-6 duck blind after
+start 3878936 3883035 3883034 3883033 481
+gate 1 before 3883034 0 0
+gate 1 after 3883034 1 1
+result 1 3 1
+restart 3883036
+gate 2 before 3883036 1 0
+gate 2 after 3883036 2 0
+result 2 0 2
+end 2
+CASE ordered-6 duck blind before
+start 3903512 3907611 3907610 3907609 481
+gate 1 before 3907610 0 1
+result 1 3 0
+restart 3907612
+gate 2 before 3907612 0 0
+gate 2 after 3907612 1 0
+result 2 0 1
+end 1
+CASE random-6 duck blind before
+start 3928088 3932187 3932186 3932185 481
+gate 1 before 3932186 0 1
+result 1 3 0
+restart 3932188
+gate 2 before 3932188 0 0
+gate 2 after 3932188 1 0
+result 2 0 1
+end 1
+CASE random-6 duck blind after
+start 3952664 3956763 3956762 3956761 481
+gate 1 before 3956762 0 0
+gate 1 after 3956762 1 1
+result 1 3 1
+restart 3956764
+gate 2 before 3956764 1 0
+gate 2 after 3956764 2 0
+result 2 0 2
+end 2
+CASE ordered-7 duck blind after
+start 3977240 3981339 3981338 3981337 481
+gate 1 before 3981338 0 0
+gate 1 after 3981338 1 1
+result 1 3 1
+restart 3981340
+gate 2 before 3981340 1 0
+gate 2 after 3981340 2 0
+result 2 0 2
+end 2
+CASE ordered-7 duck blind before
+start 4001816 4005915 4005914 4005913 481
+gate 1 before 4005914 0 1
+result 1 3 0
+restart 4005916
+gate 2 before 4005916 0 0
+gate 2 after 4005916 1 0
+result 2 0 1
+end 1
+CASE random-7 duck blind before
+start 4026392 4030491 4030490 4030489 481
+gate 1 before 4030490 0 1
+result 1 3 0
+restart 4030492
+gate 2 before 4030492 0 0
+gate 2 after 4030492 1 0
+result 2 0 1
+end 1
+CASE random-7 duck blind before
+start 4050968 4055067 4055066 4055065 481
+gate 1 before 4055066 0 1
+result 1 3 0
+restart 4055068
+gate 2 before 4055068 0 0
+gate 2 after 4055068 1 0
+result 2 0 1
+end 1
+CASE ordered-8 duck blind after
+start 4075544 4079643 4079642 4079641 481
+gate 1 before 4079642 0 0
+gate 1 after 4079642 1 1
+result 1 3 1
+restart 4079644
+gate 2 before 4079644 1 0
+gate 2 after 4079644 2 0
+result 2 0 2
+end 2
+CASE ordered-8 duck blind before
+start 4100120 4104219 4104218 4104217 481
+gate 1 before 4104218 0 1
+result 1 3 0
+restart 4104220
+gate 2 before 4104220 0 0
+gate 2 after 4104220 1 0
+result 2 0 1
+end 1
+CASE random-8 duck blind after
+start 4124696 4128795 4128794 4128793 481
+gate 1 before 4128794 0 0
+gate 1 after 4128794 1 1
+result 1 3 1
+restart 4128796
+gate 2 before 4128796 1 0
+gate 2 after 4128796 2 0
+result 2 0 2
+end 2
+CASE random-8 duck blind before
+start 4149272 4153371 4153370 4153369 481
+gate 1 before 4153370 0 1
+result 1 3 0
+restart 4153372
+gate 2 before 4153372 0 0
+gate 2 after 4153372 1 0
+result 2 0 1
+end 1
+CASE ordered-9 duck blind after
+start 4173848 4177947 4177946 4177945 481
+gate 1 before 4177946 0 0
+gate 1 after 4177946 1 1
+result 1 3 1
+restart 4177948
+gate 2 before 4177948 1 0
+gate 2 after 4177948 2 0
+result 2 0 2
+end 2
+CASE ordered-9 duck blind before
+start 4198424 4202523 4202522 4202521 481
+gate 1 before 4202522 0 1
+result 1 3 0
+restart 4202524
+gate 2 before 4202524 0 0
+gate 2 after 4202524 1 0
+result 2 0 1
+end 1
+CASE random-9 duck blind before
+start 4223000 4227099 4227098 4227097 481
+gate 1 before 4227098 0 1
+result 1 3 0
+restart 4227100
+gate 2 before 4227100 0 0
+gate 2 after 4227100 1 0
+result 2 0 1
+end 1
+CASE random-9 duck blind before
+start 4247576 4251675 4251674 4251673 481
+gate 1 before 4251674 0 1
+result 1 3 0
+restart 4251676
+gate 2 before 4251676 0 0
+gate 2 after 4251676 1 0
+result 2 0 1
+end 1
+CASE ordered-10 duck blind after
+start 4272152 4276251 4276250 4276249 481
+gate 1 before 4276250 0 0
+gate 1 after 4276250 1 1
+result 1 3 1
+restart 4276252
+gate 2 before 4276252 1 0
+gate 2 after 4276252 2 0
+result 2 0 2
+end 2
+CASE ordered-10 duck blind before
+start 4296728 4300827 4300826 4300825 481
+gate 1 before 4300826 0 1
+result 1 3 0
+restart 4300828
+gate 2 before 4300828 0 0
+gate 2 after 4300828 1 0
+result 2 0 1
+end 1
+CASE random-10 duck blind before
+start 4321304 4325403 4325402 4325401 481
+gate 1 before 4325402 0 1
+result 1 3 0
+restart 4325404
+gate 2 before 4325404 0 0
+gate 2 after 4325404 1 0
+result 2 0 1
+end 1
+CASE random-10 duck blind before
+start 4345880 4349979 4349978 4349977 481
+gate 1 before 4349978 0 1
+result 1 3 0
+restart 4349980
+gate 2 before 4349980 0 0
+gate 2 after 4349980 1 0
+result 2 0 1
+end 1
+CASE ordered-11 duck blind after
+start 4370456 4374555 4374554 4374553 481
+gate 1 before 4374554 0 0
+gate 1 after 4374554 1 1
+result 1 3 1
+restart 4374556
+gate 2 before 4374556 1 0
+gate 2 after 4374556 2 0
+result 2 0 2
+end 2
+CASE ordered-11 duck blind before
+start 4395032 4399131 4399130 4399129 481
+gate 1 before 4399130 0 1
+result 1 3 0
+restart 4399132
+gate 2 before 4399132 0 0
+gate 2 after 4399132 1 0
+result 2 0 1
+end 1
+CASE random-11 duck blind before
+start 4419608 4423707 4423706 4423705 481
+gate 1 before 4423706 0 1
+result 1 3 0
+restart 4423708
+gate 2 before 4423708 0 0
+gate 2 after 4423708 1 0
+result 2 0 1
+end 1
+CASE random-11 duck blind after
+start 4444184 4448283 4448282 4448281 481
+gate 1 before 4448282 0 0
+gate 1 after 4448282 1 1
+result 1 3 1
+restart 4448284
+gate 2 before 4448284 1 0
+gate 2 after 4448284 2 0
+result 2 0 2
+end 2
+CASE ordered-12 duck blind after
+start 4468760 4472859 4472858 4472857 481
+gate 1 before 4472858 0 0
+gate 1 after 4472858 1 1
+result 1 3 1
+restart 4472860
+gate 2 before 4472860 1 0
+gate 2 after 4472860 2 0
+result 2 0 2
+end 2
+CASE ordered-12 duck blind before
+start 4493336 4497435 4497434 4497433 481
+gate 1 before 4497434 0 1
+result 1 3 0
+restart 4497436
+gate 2 before 4497436 0 0
+gate 2 after 4497436 1 0
+result 2 0 1
+end 1
+CASE random-12 duck blind before
+start 4517912 4522011 4522010 4522009 481
+gate 1 before 4522010 0 1
+result 1 3 0
+restart 4522012
+gate 2 before 4522012 0 0
+gate 2 after 4522012 1 0
+result 2 0 1
+end 1
+CASE random-12 duck blind before
+start 4542488 4546587 4546586 4546585 481
+gate 1 before 4546586 0 1
+result 1 3 0
+restart 4546588
+gate 2 before 4546588 0 0
+gate 2 after 4546588 1 0
+result 2 0 1
+end 1
+CASE ordered-13 duck blind after
+start 4567064 4571163 4571162 4571161 481
+gate 1 before 4571162 0 0
+gate 1 after 4571162 1 1
+result 1 3 1
+restart 4571164
+gate 2 before 4571164 1 0
+gate 2 after 4571164 2 0
+result 2 0 2
+end 2
+CASE ordered-13 duck blind before
+start 4591640 4595739 4595738 4595737 481
+gate 1 before 4595738 0 1
+result 1 3 0
+restart 4595740
+gate 2 before 4595740 0 0
+gate 2 after 4595740 1 0
+result 2 0 1
+end 1
+CASE random-13 duck blind before
+start 4616216 4620315 4620314 4620313 481
+gate 1 before 4620314 0 1
+result 1 3 0
+restart 4620316
+gate 2 before 4620316 0 0
+gate 2 after 4620316 1 0
+result 2 0 1
+end 1
+CASE random-13 duck blind before
+start 4640792 4644891 4644890 4644889 481
+gate 1 before 4644890 0 1
+result 1 3 0
+restart 4644892
+gate 2 before 4644892 0 0
+gate 2 after 4644892 1 0
+result 2 0 1
+end 1
+CASE ordered-14 duck blind after
+start 4665368 4669467 4669466 4669465 481
+gate 1 before 4669466 0 0
+gate 1 after 4669466 1 1
+result 1 3 1
+restart 4669468
+gate 2 before 4669468 1 0
+gate 2 after 4669468 2 0
+result 2 0 2
+end 2
+CASE ordered-14 duck blind before
+start 4689944 4694043 4694042 4694041 481
+gate 1 before 4694042 0 1
+result 1 3 0
+restart 4694044
+gate 2 before 4694044 0 0
+gate 2 after 4694044 1 0
+result 2 0 1
+end 1
+CASE random-14 duck blind before
+start 4714520 4718619 4718618 4718617 481
+gate 1 before 4718618 0 1
+result 1 3 0
+restart 4718620
+gate 2 before 4718620 0 0
+gate 2 after 4718620 1 0
+result 2 0 1
+end 1
+CASE random-14 duck blind before
+start 4739096 4743195 4743194 4743193 481
+gate 1 before 4743194 0 1
+result 1 3 0
+restart 4743196
+gate 2 before 4743196 0 0
+gate 2 after 4743196 1 0
+result 2 0 1
+end 1
+CASE ordered-15 duck blind after
+start 4763672 4767771 4767770 4767769 481
+gate 1 before 4767770 0 0
+gate 1 after 4767770 1 1
+result 1 3 1
+restart 4767772
+gate 2 before 4767772 1 0
+gate 2 after 4767772 2 0
+result 2 0 2
+end 2
+CASE ordered-15 duck blind before
+start 4788248 4792347 4792346 4792345 481
+gate 1 before 4792346 0 1
+result 1 3 0
+restart 4792348
+gate 2 before 4792348 0 0
+gate 2 after 4792348 1 0
+result 2 0 1
+end 1
+CASE random-15 duck blind before
+start 4812824 4816923 4816922 4816921 481
+gate 1 before 4816922 0 1
+result 1 3 0
+restart 4816924
+gate 2 before 4816924 0 0
+gate 2 after 4816924 1 0
+result 2 0 1
+end 1
+CASE random-15 duck blind after
+start 4837400 4841499 4841498 4841497 481
+gate 1 before 4841498 0 0
+gate 1 after 4841498 1 1
+result 1 3 1
+restart 4841500
+gate 2 before 4841500 1 0
+gate 2 after 4841500 2 0
+result 2 0 2
+end 2
+CASE ordered-16 duck blind after
+start 4861976 4866075 4866074 4866073 481
+gate 1 before 4866074 0 0
+gate 1 after 4866074 1 1
+result 1 3 1
+restart 4866076
+gate 2 before 4866076 1 0
+gate 2 after 4866076 2 0
+result 2 0 2
+end 2
+CASE ordered-16 duck blind before
+start 4886552 4890651 4890650 4890649 481
+gate 1 before 4890650 0 1
+result 1 3 0
+restart 4890652
+gate 2 before 4890652 0 0
+gate 2 after 4890652 1 0
+result 2 0 1
+end 1
+CASE random-16 duck blind before
+start 4911128 4915227 4915226 4915225 481
+gate 1 before 4915226 0 1
+result 1 3 0
+restart 4915228
+gate 2 before 4915228 0 0
+gate 2 after 4915228 1 0
+result 2 0 1
+end 1
+CASE random-16 duck blind before
+start 4935704 4939803 4939802 4939801 481
+gate 1 before 4939802 0 1
+result 1 3 0
+restart 4939804
+gate 2 before 4939804 0 0
+gate 2 after 4939804 1 0
+result 2 0 1
+end 1
+CASE ordered-17 duck blind after
+start 4960280 4964379 4964378 4964377 481
+gate 1 before 4964378 0 0
+gate 1 after 4964378 1 1
+result 1 3 1
+restart 4964380
+gate 2 before 4964380 1 0
+gate 2 after 4964380 2 0
+result 2 0 2
+end 2
+CASE ordered-17 duck blind before
+start 4984856 4988955 4988954 4988953 481
+gate 1 before 4988954 0 1
+result 1 3 0
+restart 4988956
+gate 2 before 4988956 0 0
+gate 2 after 4988956 1 0
+result 2 0 1
+end 1
+CASE random-17 duck blind before
+start 5009432 5013531 5013530 5013529 481
+gate 1 before 5013530 0 1
+result 1 3 0
+restart 5013532
+gate 2 before 5013532 0 0
+gate 2 after 5013532 1 0
+result 2 0 1
+end 1
+CASE random-17 duck blind after
+start 5034008 5038107 5038106 5038105 481
+gate 1 before 5038106 0 0
+gate 1 after 5038106 1 1
+result 1 3 1
+restart 5038108
+gate 2 before 5038108 1 0
+gate 2 after 5038108 2 0
+result 2 0 2
+end 2
+CASE ordered-18 duck blind after
+start 5058584 5062683 5062682 5062681 481
+gate 1 before 5062682 0 0
+gate 1 after 5062682 1 1
+result 1 3 1
+restart 5062684
+gate 2 before 5062684 1 0
+gate 2 after 5062684 2 0
+result 2 0 2
+end 2
+CASE ordered-18 duck blind before
+start 5083160 5087259 5087258 5087257 481
+gate 1 before 5087258 0 1
+result 1 3 0
+restart 5087260
+gate 2 before 5087260 0 0
+gate 2 after 5087260 1 0
+result 2 0 1
+end 1
+CASE random-18 duck blind after
+start 5107736 5111835 5111834 5111833 481
+gate 1 before 5111834 0 0
+gate 1 after 5111834 1 1
+result 1 3 1
+restart 5111836
+gate 2 before 5111836 1 0
+gate 2 after 5111836 2 0
+result 2 0 2
+end 2
+CASE random-18 duck blind before
+start 5132312 5136411 5136410 5136409 481
+gate 1 before 5136410 0 1
+result 1 3 0
+restart 5136412
+gate 2 before 5136412 0 0
+gate 2 after 5136412 1 0
+result 2 0 1
+end 1
+CASE ordered-19 duck blind after
+start 5156888 5160987 5160986 5160985 481
+gate 1 before 5160986 0 0
+gate 1 after 5160986 1 1
+result 1 3 1
+restart 5160988
+gate 2 before 5160988 1 0
+gate 2 after 5160988 2 0
+result 2 0 2
+end 2
+CASE ordered-19 duck blind before
+start 5181464 5185563 5185562 5185561 481
+gate 1 before 5185562 0 1
+result 1 3 0
+restart 5185564
+gate 2 before 5185564 0 0
+gate 2 after 5185564 1 0
+result 2 0 1
+end 1
+CASE random-19 duck blind before
+start 5206040 5210139 5210138 5210137 481
+gate 1 before 5210138 0 1
+result 1 3 0
+restart 5210140
+gate 2 before 5210140 0 0
+gate 2 after 5210140 1 0
+result 2 0 1
+end 1
+CASE random-19 duck blind before
+start 5230616 5234715 5234714 5234713 481
+gate 1 before 5234714 0 1
+result 1 3 0
+restart 5234716
+gate 2 before 5234716 0 0
+gate 2 after 5234716 1 0
+result 2 0 1
+end 1
+COMPLETE
