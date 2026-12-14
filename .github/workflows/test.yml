@@ -1,21 +1,36 @@
-name: Verify recovery evidence
+name: Tests
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python -m pip install -r requirements-dev.txt
-      - run: ruff check doubletake tests && ruff format --check doubletake tests
-      - run: python -m coverage run -m pytest -ra
+      - run: ruff check doubletake tests scripts && ruff format --check doubletake tests scripts
+      - run: codespell README.md docs doubletake tests web qnx examples scripts
+      - run: python -m coverage run -m pytest -ra --junitxml=out/pytest.xml
       - run: python -m coverage combine
       - run: python -m coverage report -m --fail-under=98
+      - name: Summary
+        if: always()
+        run: |
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as ET
+          s = ET.parse("out/pytest.xml").getroot()
+          s = s.find("testsuite") if s.tag == "testsuites" else s
+          n, f, e, k = (int(s.get(a, 0)) for a in ("tests", "failures", "errors", "skipped"))
+          print("## Double Take host tests\n")
+          print("| Passed | Failed | Errors | Skipped |\n|---:|---:|---:|---:|")
+          print(f"| {n - f - e - k} | {f} | {e} | {k} |\n")
+          print("### Coverage of the host package (lines and branches)\n")
+          EOF
+          python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
       - run: python -m doubletake demo
       - run: python -m playwright install --with-deps chromium
       - run: npm install --ignore-scripts --no-save axe-core@4.14.1
@@ -27,5 +42,5 @@ jobs:
         run: docker compose down
       - uses: actions/upload-artifact@v4
         with:
-          name: recovery-inspector
+          name: double-take-report
           path: out/

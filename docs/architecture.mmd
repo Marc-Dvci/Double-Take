@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant C as Client
+    participant S as Service
+    participant D as Director
+    participant F as Device
+    participant H as HAM
+    C->>S: MsgSend 481
+    S->>D: MsgSend BEFORE
+    Note over C,D: Client REPLY-blocked on service<br/>Service REPLY-blocked on director<br/>Both checked with DCMD_PROC_TIDSTATUS
+    D-->>S: MsgReply: go on
+    S->>F: Apply 481
+    F-->>S: Recorded
+    S->>D: MsgSend AFTER
+    D->>F: Count: 1
+    D-->>S: MsgReply: exit
+    S--xC: ESRCH
+    H->>S: Restart
+    C->>S: Retry 481
+    D->>F: Count: 1 or 2?

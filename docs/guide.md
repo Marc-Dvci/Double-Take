@@ -2,11 +2,11 @@
 
 ## Run an experiment
 
-Run `python -m doubletake serve` and visit the [workbench](http://127.0.0.1:8000/lab). The local backend spawns processes. The dispenser commits to SQLite. The queue writes job files. Workers exit before or after applying the request. The page labels a lost local reply as NO REPLY. To run on QNX use `python -m doubletake serve --host lab` after the install below. Only the server operator can choose the target.
+Run `python -m doubletake serve` and visit the workbench at http://127.0.0.1:8000/lab, or open it in [GitHub Codespaces](https://codespaces.new/Marc-Dvci/Double-Take?quickstart=1). The local backend spawns processes. The dispenser commits to SQLite. The queue writes job files. Workers exit before or after applying the request. The page labels a lost local reply as NO REPLY. To run on QNX use `python -m doubletake serve --host lab` after the install below. Only the server operator can choose the target.
 
 The editor accepts one to 24 requests. Each row has an order ID, integer payload and crash choice. Both numbers range from 1 to 999999. Each row is an explicit send. Repeat an ID to retry it. A policy can ignore earlier receipts, remember only the last one or consult all accepted jobs in the stream. The scorer uses the first submitted payload as intent. It checks the count after each request and flags duplicate effects, changed payloads, unexpected rejection, false success, missing effects and unresolved orders.
 
-Open [the matrix](http://127.0.0.1:8000/matrix) and click any count. The editor loads that recorded schedule, ready to run on the chosen backend. The belt shows the latest five effects. The counter covers the full stream. The ledger reports counts per order ID. Save a plan to repeat it from a shell. Export evidence to keep the worker IDs, requests, outcomes and raw target messages.
+Open the matrix at http://127.0.0.1:8000/matrix and click any count. The editor loads that recorded schedule, ready to run on the chosen backend. The belt shows the latest five effects. The counter covers the full stream. The ledger reports counts per order ID. Save a plan to repeat it from a shell. Export evidence to keep the worker IDs, requests, outcomes and raw target messages.
 
 ```sh
 python -m doubletake compare --plan examples/interleaved.json --out out/local
@@ -76,7 +76,7 @@ source ~/qnx800/qnxsdp-env.sh
 python -m tests.target --host lab --out out/target
 ```
 
-On Windows, run the Python command with `--wsl` to build with the SDP in WSL under `~/qnx800`. Pass `--config path/to/ssh-config` for a separate SSH configuration. The command forces both builds, installs them, checks two worker layouts with pidin, reads the job files and compares 134 recovery trials and 96 matrix runs to the recorded observations. It returns nonzero on any mismatch. The report includes deliberately failing controls. Use the command's exit status for this regression check. The public workflow runs the host and Docker checks without any guest credentials.
+On Windows, run the Python command with `--wsl` to build with the SDP in WSL under `~/qnx800`. Pass `--config path/to/ssh-config` for a separate SSH configuration. The command forces both builds, installs them, checks two worker layouts with pidin, reads the job files and compares 134 recovery and control trials and 96 matrix runs to the recorded observations. It returns nonzero on any mismatch. The report includes deliberately failing controls. Use the command's exit status for this regression check. The public workflow runs the host and Docker checks without any guest credentials.
 
 ## Gate a change in CI
 
