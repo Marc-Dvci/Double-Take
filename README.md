@@ -8,7 +8,9 @@
 ![Keyed trials](https://img.shields.io/badge/keyed_trials-64%2F64-26775a)
 [![MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 
-[![Order 481 arrives again after 482. The device that remembers only its last order dispenses a second 481.](docs/workbench.png)](https://marc-dvci.github.io/Double-Take/)
+[![Watch the 2:50 film: one order, two ducks, and the QNX test that catches the duplicate](docs/film.jpg)](https://youtu.be/1ONWkVe0Gk4)
+
+[Watch the film (2:50)](https://youtu.be/1ONWkVe0Gk4) · [Recorded QNX trials](https://marc-dvci.github.io/Double-Take/) · [Workbench in Codespaces](https://codespaces.new/Marc-Dvci/Double-Take?quickstart=1)
 
 **Double Take helps QNX developers reproduce a service crash that makes one successful order dispense twice.**
 
@@ -47,6 +49,8 @@ The [label queue](examples/label_queue.c) shows the same problem in a directory.
 | QNX technologies | [Message gates](https://github.com/Marc-Dvci/Double-Take/blob/v1.0.0/qnx/dt.c#L26-L34), [HAM restart](https://github.com/Marc-Dvci/Double-Take/blob/v1.0.0/qnx/main.c#L33-L41), [thread state through procfs](https://github.com/Marc-Dvci/Double-Take/blob/v1.0.0/qnx/main.c#L60-L73), [resource manager](https://github.com/Marc-Dvci/Double-Take/blob/v1.0.0/qnx/control.c#L44-L75), [kernel trace user events](evidence/kernel.txt). |
 
 ## Run a new experiment
+
+![Order 481 arrives again after 482. The device that remembers only its last order dispenses a second 481.](docs/workbench.png)
 
 Open the workbench in [Codespaces](https://codespaces.new/Marc-Dvci/Double-Take?quickstart=1), or run `python -m doubletake serve` and visit http://127.0.0.1:8000/lab. Select **Interleaved retry** and run the comparison. The first worker accepts 481 and exits before replying. Order 482 arrives. When 481 returns, a cache holding only 482 lets a duplicate through.
 
