@@ -1,6 +1,7 @@
 """Loopback workbench. The target and executable are selected at launch."""
 
 import json
+import os
 import subprocess
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,6 +12,13 @@ from .matrix import score
 from .workbench import execute
 
 WEB = Path(__file__).resolve().parents[1] / "web"
+
+
+def codespace_address(port):
+    """The forwarded name of this port when the server runs in GitHub Codespaces."""
+    name = os.environ.get("CODESPACE_NAME")
+    domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN")
+    return f"{name}-{port}.{domain}" if name and domain else None
 
 
 def make_server(port, host=None, config=None, container=False):
@@ -45,6 +53,8 @@ def make_server(port, host=None, config=None, container=False):
         score(assets["/matrix.txt"].decode("ascii"))
     ).encode()
     assets["/backend.json"] = json.dumps({"guest": bool(host)}).encode()
+    names = {"localhost", "127.0.0.1"}
+    origins = set()
 
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
@@ -53,11 +63,9 @@ def make_server(port, host=None, config=None, container=False):
 
         def allowed(self):
             authority = self.headers.get("Host", "")
-            return (
-                authority.split(":")[0] in ("localhost", "127.0.0.1")
-                and self.headers.get("Origin", "http://" + authority)
-                == "http://" + authority
-            )
+            return authority.split(":")[0] in names and self.headers.get(
+                "Origin", "http://" + authority
+            ) in origins | {"http://" + authority, "https://" + authority}
 
         def respond(self, status, body, mime="application/json"):
             self.send_response(status)
@@ -110,12 +118,19 @@ def make_server(port, host=None, config=None, container=False):
             finally:
                 guard.release()
 
-    return ThreadingHTTPServer(("0.0.0.0" if container else "127.0.0.1", port), Handler)
+    httpd = ThreadingHTTPServer(
+        ("0.0.0.0" if container else "127.0.0.1", port), Handler
+    )
+    forwarded = codespace_address(httpd.server_address[1])
+    if forwarded:
+        names.add(forwarded)
+        origins.add("https://" + forwarded)
+    return httpd
 
 
 def serve(port, host, config, container):
     with make_server(port, host, config, container) as server:
-        print(f"Inspector http://127.0.0.1:{port}/lab", flush=True)
+        print(f"Workbench http://127.0.0.1:{port}/lab", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

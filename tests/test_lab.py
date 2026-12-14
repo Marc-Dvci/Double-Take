@@ -176,6 +176,44 @@ def test_loopback_api(monkeypatch):
             task.join()
 
 
+def test_codespace_forwarding_is_the_only_extra_host(monkeypatch):
+    monkeypatch.setenv("CODESPACE_NAME", "judge")
+    monkeypatch.setenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    with server.make_server(0) as s:
+        port = s.server_address[1]
+        forwarded = f"judge-{port}.app.github.dev"
+        assert server.codespace_address(port) == forwarded
+        task = threading.Thread(target=s.serve_forever, daemon=True)
+        task.start()
+
+        def status(host, origin=None, body=None):
+            h = HTTPConnection(*s.server_address, timeout=10)
+            hdr = {"Host": host, "Content-Type": "application/json"}
+            if origin:
+                hdr["Origin"] = origin
+            h.request(
+                "GET" if body is None else "POST",
+                "/" if body is None else "/compare",
+                body,
+                hdr,
+            )
+            code = h.getresponse().status
+            h.close()
+            return code
+
+        try:
+            assert status(forwarded) == 200
+            assert status(forwarded, "https://" + forwarded) == 200
+            assert status(f"localhost:{port}", "https://" + forwarded, "{}") == 422
+            assert status("judge-1.app.github.dev") == 403
+            assert status(forwarded, "https://invalid.example") == 403
+        finally:
+            s.shutdown()
+            task.join()
+    monkeypatch.delenv("CODESPACE_NAME")
+    assert server.codespace_address(8000) is None
+
+
 def test_server_entry(monkeypatch):
     def done(*a):
         raise KeyboardInterrupt
