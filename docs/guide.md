@@ -1,5 +1,21 @@
 # Test a QNX service restart
 
+## Run an experiment
+
+Run `python -m doubletake serve` and visit the [workbench](http://127.0.0.1:8000/lab). The local backend spawns processes. The dispenser commits to SQLite. The queue writes job files. Workers exit before or after applying the request. The page labels a lost local reply as NO REPLY. To run on QNX use `python -m doubletake serve --host lab` after the install below. Only the server operator can choose the target.
+
+The editor accepts one to 24 requests. Each row has an order ID, integer payload and crash choice. Both numbers range from 1 to 999999. Each row is an explicit send. Repeat an ID to retry it. A policy can ignore earlier receipts, remember only the last one or consult all accepted jobs in the stream. The scorer uses the first submitted payload as intent. It checks the count after each request and flags duplicate effects, changed payloads, unexpected rejection, false success, missing effects and unresolved orders.
+
+Open [the matrix](http://127.0.0.1:8000/matrix) and click any count. The editor loads that recorded schedule, ready to run on the chosen backend. The belt shows the latest five effects. The counter covers the full stream. The ledger reports counts per order ID. Save a plan to repeat it from a shell. Export evidence to keep the worker IDs, requests, outcomes and raw target messages.
+
+```sh
+python -m doubletake compare --plan examples/interleaved.json --out out/local
+python -m doubletake compare --plan examples/labels.json --host lab --out out/native
+python -m doubletake matrix --host lab --out out/matrix
+```
+
+`compare` scores the right-hand policy. `matrix` scores full history. Both return 1 for any candidate violation. A failing baseline alone leaves exit 0. Review `comparison.json` or `matrix.json` respectively. Each QNX run uses an isolated fixture. The local backend provides a second implementation for checking plans on a workstation. Its process IDs and exit semantics differ from QNX.
+
 ## Inspect an existing run
 
 From the repository root, run `python -m doubletake demo` with Python 3.10 or later. Open `out/index.html`. You can copy that one file to another machine. It contains the event data, controls and artwork.
@@ -95,15 +111,15 @@ Read one command at a time. Wait for the next numbered stop before writing. The 
 
 ## Integrate a test build
 
-There are two integration points. For a device test, use the [adapter interface](../qnx/dt.h). For an existing request handler, use [the reference service and client](../qnx/fixtures.c) as the transport contract. Both integrations need a test build.
+The [queue API](../qnx/queue.h) connects a C service to the harness. [The example](../examples/label_queue.c) uses only POSIX calls. The service worker writes a file. A separate observer opens the files and counts accepted jobs by ID. Both use a session number supplied by the director. HAM starts the replacement with the same observer. The replacement rebuilds its view from the job files.
 
-1. Copy [adapters.c](../qnx/adapters.c) to a separate file. Replace the relevant adapter with a call to a disposable device fixture. The device process survives a service restart. Give each trial an empty device. Keep observed effects separate from the client's acknowledgement.
-2. Handle `APPLY` with the supplied command ID and payload. `COUNT` must read a device-side record without changing it. `QUIT` closes the fixture. The keyed variant rejects reuse of an ID with a different payload by returning -1. Return the observed count otherwise.
-3. Build with `make -B -C qnx ADAPTERS=/absolute/path/to/adapters.c`. Install the resulting binary in the test guest. Choose `--fixture duck` for the dispenser interface or `--fixture print` for the spooler. The illustrations refer to these two roles.
-4. To exercise your own service logic, keep its registration with the director and the direct client connection in `fixtures.c`. Link `libdt.a`. Call `dt_checkpoint(director, BEFORE, m.id)` just before the device operation and `dt_checkpoint(director, AFTER, m.id)` after it returns, before replying. Adapt the client retry decision in `client()`. Preserve the command ID across reconnects. A worker under test must be allowed to exit at either checkpoint.
-5. Check `none`, `before`, `after`, then `after+after`. The `concurrent` probe sends two requests directly to the device while it is parked. It tests queue admission and duplicate handling. It bypasses the service.
+1. Copy `examples/label_queue.c` to your test directory. Implement `queue_submit` in the worker, `queue_count` in the observer and `queue_close` for cleanup. Keep the queue separate from production data. Supply a fresh queue for each session. Return 0 for acceptance or a matching retry and -1 for a payload conflict. Make storage errors terminate the test.
+2. Keep the observer independent of the worker's return code. For example, count job records in a disposable spool directory. Only the worker should decide whether a retry creates a job. The observer needs a count for each ID. The runner permits one writer at a time.
+3. Build with `make -B -C qnx SERVICE=/absolute/path/to/queue.c`. The director and browser need no edits. Install `build/dt` on the guest. Choose **Label queue** and run **Label conflict**. Inspect the records for 971 and 455. A correct candidate accepts one job per ID and rejects the changed payload.
+4. Save your regression plan. Run `python -m doubletake compare --host lab --plan examples/labels.json` in CI. For a different workflow replace the plan path. Keep the baseline intentionally weaker to establish that the experiment can expose the error.
+5. For a device-side adapter, the alternative interface is `make -B -C qnx ADAPTERS=/absolute/path/to/adapters.c`. See [the dispenser](../qnx/adapters.c). The device process owns the counter. The separate `concurrent` probe queues two direct device requests while that process is parked. It bypasses the service.
 
-The reference director handles one order, one client and one single-threaded service. It inspects TID 1. Additional workers or commands require adapting the message protocol, parser and observer. A device that loses its own command record can still repeat an effect. Use independent reconciliation for that case.
+The [checkpoint library](../qnx/dt.h) can also instrument a disposable request handler. The [reference service](../qnx/fixtures.c) registers its channel, calls `dt_checkpoint` around the effect and replies to the original client. The director inspects TID 1. A multithreaded service requires a matching worker selection strategy. The two boundaries exercise whole operations. They do not model torn writes or power loss.
 
 ## Inspect the kernel trace
 
@@ -125,7 +141,7 @@ Build the [faulty adapter](../tests/faulty.c) as a separate binary so it cannot 
 
 ```sh
 cd qnx
-qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror -I. main.c fixtures.c control.c ../tests/faulty.c ../build/libdt.a -lham -o ../build/faulty
+qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror -I. main.c fixtures.c control.c ../tests/faulty.c ../examples/label_queue.c ../build/libdt.a -lham -o ../build/faulty
 scp -O ../build/faulty lab:/tmp/
 ssh lab 'chmod +x /tmp/faulty; /tmp/faulty duck blind none; /tmp/faulty print blind none'
 ```

@@ -1,11 +1,11 @@
 # Double Take
 
 ![QNX 8.0](https://img.shields.io/badge/QNX-8.0-176ea3)
-![Host tests](https://img.shields.io/badge/host_tests-61_passed-26775a)
+![Host tests](https://img.shields.io/badge/host_tests-85_passed-26775a)
 ![Keyed trials](https://img.shields.io/badge/keyed_trials-64%2F64-26775a)
 [![MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 
-![The same order produces two ducks after a blind retry. A keyed retry keeps one.](docs/console.png)
+![Order 481 arrives again after 482. The device that remembers only its last order dispenses a second 481.](docs/workbench.png)
 
 **Double Take helps QNX developers reproduce a service crash that makes one successful order dispense twice.**
 
@@ -13,23 +13,33 @@ I worked on payment systems audits. For this test I wanted a way to count a dupl
 
 | | |
 |---|---|
-| Try it | Run `python -m doubletake demo` and open `out/index.html`. Python 3.10 or later is enough. |
+| Try it | Run `python -m doubletake serve` and open the [workbench](http://127.0.0.1:8000/lab). Python 3.10 or later is enough. |
 | Category | Developer Tooling & Host Tools |
 | Bonus | Best Use of QNX-specific Technologies |
 | Target | QNX OS 8.0.0, x86-64, QEMU with WHPX. C on the target, Python and JavaScript on the host. |
-| Result | On the [same 64 schedules](evidence/depth4.txt), blind retry produced 56 duplicates. The keyed device produced one effect each time. |
+| Result | A one-entry cache failed [16 of 48 schedules](evidence/matrix.txt). Full key history passed all 48. |
 
 ## For judges
 
 | Criterion | Where to look |
 |---|---|
-| Implementation | [The director](qnx/main.c#L115) checks two blocked threads, controls the reply and waits for HAM to restart the service. [Live session](evidence/manual.txt). |
+| Implementation | [The director](qnx/main.c#L136) checks two blocked threads, controls the reply and waits for HAM to restart the service. [Live session](evidence/manual.txt). |
 | Design | [Compare two runs](docs/compare.png) at the same client error. Change the recovery policy. Select a longer failure and shorten it to a measured example. |
 | Potential impact | [Test a reconnect change](docs/guide.md) in CI. The command returns a failure even if the client reports success. |
 | Innovation | [Match client histories](doubletake/evidence.py#L128) and look for a difference in the device records. [Test against an independent search](tests/test_evidence.py). |
 | QNX technologies | [Message gates](qnx/dt.c#L26), [HAM](qnx/main.c#L32), [thread status](qnx/main.c#L58), [resource manager](qnx/control.c#L91), [kernel trace](evidence/kernel.txt). |
 
+## Run a new experiment
+
+Select **Interleaved retry** in the [workbench](http://127.0.0.1:8000/lab). Run the comparison. The first worker accepts 481 and exits before replying. Order 482 arrives. When 481 returns, a cache holding only 482 lets a duplicate through.
+
+Change the second order to 481 with payload 1. Run it again. The same cache works when the requests are consecutive. Try **Label conflict**, edit the values or generate a new workload. Save a plan to use as a regression test. The [matrix](http://127.0.0.1:8000/matrix) opens any recorded two-order schedule in the editor.
+
+By default the host runs disposable worker processes against SQLite or job files. Run `python -m doubletake serve --host lab` to send those plans to a [QNX guest](docs/guide.md#build-a-target). The header identifies the backend. [Native dispenser run](evidence/interleaved.json) · [Native queue run](evidence/labels.json) · [Integrate a queue](docs/guide.md#integrate-a-test-build).
+
 ## Reproduce the duplicate
+
+Choose **Recorded QNX trials** or run `python -m doubletake demo` and open `out/index.html`.
 
 ![Playback of the recorded QNX trials and the change to keyed retry](docs/replay.gif)
 
@@ -79,15 +89,16 @@ The [QNX MsgSend reference](https://qnx.com/developers/docs/8.0/com.qnx.doc.neut
 | Twenty failures in the main set have shorter measured examples | [Reduction](doubletake/evidence.py#L154) | [Reduction test](tests/test_evidence.py) |
 | An inconsistent count stops scoring | [Parser](doubletake/evidence.py) | [Faulty adapter](tests/faulty.c) and [target output](evidence/faulty.txt) |
 
-QNX runs the processes, messaging, restarts and queue files. The dispenser is a software model. A label counts when the job enters the queue. Both devices stay up during service loss. The key covers one command in a fresh fixture. Power loss, device restart and physical delivery need separate evidence.
+On the guest, QNX runs the processes, messaging, restarts and queue files. The dispenser is a software model. A label counts when the job enters the queue. The worker reopens the queue after restart. Each comparison starts fresh and accepts up to 24 requests per policy. The observer remains up. Power loss, mid-write interruption and physical delivery need separate evidence.
 
 ## Run it
 
 ```sh
 python -m doubletake demo
 python -m doubletake check --session evidence/depth4.txt --out out/deep
+python -m doubletake compare --plan examples/labels.json --out out/labels
 ```
 
-The second command exits 1 because the file contains failing controls. For a live run use the [build and integration guide](docs/guide.md). For the browser alone, `docker compose up --build` serves the report on [localhost](http://127.0.0.1:8000).
+The second command exits 1 because the file contains failing controls. The third runs both policies and scores the candidate. For the workbench, `docker compose up --build` serves the [local app](http://127.0.0.1:8000/lab). The [build guide](docs/guide.md) covers guest setup, live stepping and CI.
 
 [Measurements and audit](docs/results.md) · [Test contract](docs/design.md) · [MIT licence](LICENSE)

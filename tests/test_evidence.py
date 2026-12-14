@@ -38,6 +38,14 @@ def test_predeclared_contract(fixture, case):
 
 def test_deeper_session_matches_independent_effect_oracle():
     assert len(deep) == 134
+    assert Counter((r["policy"], r["verdict"]) for r in deep) == {
+        ("blind", "pass"): 10,
+        ("blind", "duplicate"): 54,
+        ("keyed", "pass"): 64,
+        ("stop", "pass"): 2,
+        ("stop", "missing"): 2,
+        ("stop", "unconfirmed"): 2,
+    }
     assert len({(r["fixture"], r["policy"], r["cut"]) for r in deep}) == 134
     for r in deep:
         if r["policy"] == "keyed":
