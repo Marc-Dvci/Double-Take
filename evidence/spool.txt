@@ -1,0 +1,41 @@
+QNX 8.0.0
+2395465116 109064 /tmp/dt
+Policy blind
+1 attempt=1 gate=before effects=0
+2 attempt=1 gate=after effects=1
+2867692864 8 /tmp/dt-4927515-000000.job
+         481           1
+3 attempt=2 gate=before effects=1
+4 attempt=2 gate=after effects=2
+2867692864 8 /tmp/dt-4927515-000000.job
+         481           1
+2867692864 8 /tmp/dt-4927515-000001.job
+         481           1
+start 4919320 4939804 4931610 4927515 481
+gate 1 before 4931610 0 0
+gate 1 after 4931610 1 1
+result 1 3 1
+restart 4984857
+gate 2 before 4984857 1 0
+gate 2 after 4984857 2 0
+result 2 0 2
+end 2
+Policy keyed
+1 attempt=1 gate=before effects=0
+2 attempt=1 gate=after effects=1
+2867692864 8 /tmp/dt-5079067-000000.job
+         481           1
+3 attempt=2 gate=before effects=1
+4 attempt=2 gate=after effects=1
+2867692864 8 /tmp/dt-5079067-000000.job
+         481           1
+start 5070872 5091354 5087260 5079067 481
+gate 1 before 5087260 0 0
+gate 1 after 5087260 1 1
+result 1 3 1
+restart 5136409
+gate 2 before 5136409 1 0
+gate 2 after 5136409 1 0
+result 2 0 1
+conflict rejected
+end 1

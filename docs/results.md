@@ -43,6 +43,9 @@ The other 80 trials use the duck fixture and blind retry. Each of 20 rounds give
 
 ## Audit
 
+- I checked the [job files from the QNX shell](../evidence/spool.txt) with `cksum` and `od`. Two distinct paths contained the same order and payload after blind retry. The keyed run retained one file. This recording used a [fresh build](guide.md#read-the-job-files) from the source archive.
+- I repeated the 96 matrix trials with the rebuilt binary. Both policies reproduced the original totals. I also exercised the 24-request limit with alternating before and after losses over seven IDs. Each policy used 25 distinct worker PIDs per device. The guest and Docker runs agreed on the issue lists and counts, with 12 effects for blind retry and seven for full history. Every attempt lost its reply, so neither policy confirmed the orders.
+
 - The [expected outcomes](../tests/contracts.csv) precede the implementation in commit `9145e22`. The [tests](../tests/test_evidence.py) apply all 12 rows to both devices and check the deeper run with a separate counting rule.
 - The [manual run](../evidence/manual.txt) shows both REPLY edges. The director refused a stale command at stop 2. A separate [traceprinter extract](../evidence/kernel.txt) shows user events 2 and 3 around the service replacement. Event 481 carries the command ID and checkpoint. The replacement's parent is HAM, PID 299026.
 - The [negative control](../tests/faulty.c) acknowledged a dispense without recording an effect. The second adapter returned one then zero. The [output](../evidence/faulty.txt) exercises false success and contradictory evidence.

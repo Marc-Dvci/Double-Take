@@ -109,6 +109,17 @@ wait "$p"
 
 Read one command at a time. Wait for the next numbered stop before writing. The device accepts the current number followed by `step` or `crash`. A stale number fails. Each gate allows 45 seconds. The worker exits itself on a crash decision. HAM starts a fresh worker. The director permits up to four losses per order.
 
+## Read the job files
+
+The [shell check](../qnx/inspect-queue.sh) uses the reference label queue in a development guest. It pauses the service after the first write, reads the files, requests a restart and inspects the spool again after the retry. It checks the number of files and reads the two unsigned integers in each file with `od`. The queue removes its own files when the session finishes.
+
+```sh
+scp -O qnx/inspect-queue.sh lab:/tmp/
+ssh lab 'sh /tmp/inspect-queue.sh'
+```
+
+In the [transcript](../evidence/spool.txt), look for filenames ending in `000000.job` and `000001.job`. Both contain order 481 and payload 1. In the keyed run the first file stays in place and there is no second file. The PID in each filename belongs to the observer, which stays up across the service restart.
+
 ## Integrate a test build
 
 The [queue API](../qnx/queue.h) connects a C service to the harness. [The example](../examples/label_queue.c) uses only POSIX calls. The service worker writes a file. A separate observer opens the files and counts accepted jobs by ID. Both use a session number supplied by the director. HAM starts the replacement with the same observer. The replacement rebuilds its view from the job files.

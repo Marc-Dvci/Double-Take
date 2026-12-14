@@ -21,7 +21,10 @@ jobs:
       - run: npm install --ignore-scripts --no-save axe-core@4.14.1
       - run: python tests/browser.py node_modules/axe-core/axe.min.js
       - run: python -m tests.browser_lab node_modules/axe-core/axe.min.js
-      - run: docker build -t doubletake .
+      - run: docker compose up --build --wait --wait-timeout 60
+      - run: python -m tests.browser_lab node_modules/axe-core/axe.min.js chromium http://127.0.0.1:8000/
+      - if: always()
+        run: docker compose down
       - uses: actions/upload-artifact@v4
         with:
           name: recovery-inspector

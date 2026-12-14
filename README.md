@@ -11,6 +11,8 @@
 
 I worked on payment systems audits. For this test I wanted a way to count a duplicate by eye. I used rubber ducks.
 
+The [label queue](examples/label_queue.c) makes the same problem visible in a directory. A [shell inspection on QNX](evidence/spool.txt) found two separate eight-byte files for order 481 after a blind retry. Keeping the original receipt left one file. [Repeat the inspection](docs/guide.md#read-the-job-files).
+
 | | |
 |---|---|
 | Try it | Run `python -m doubletake serve` and open the [workbench](http://127.0.0.1:8000/lab). Python 3.10 or later is enough. |
