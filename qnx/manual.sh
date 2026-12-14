@@ -1,7 +1,12 @@
 #!/bin/sh
 # Run inside an isolated guest with /tmp/dt installed.
 set -eu
-/tmp/dt duck blind manual &
+case "${1:-default}" in
+    default) binary=/tmp/dt ;;
+    threaded) binary=/tmp/dt-threaded ;;
+    *) exit 2 ;;
+esac
+"$binary" duck blind manual &
 p=$!
 node=/dev/doubletake-$p
 for i in 1 2 3 4; do

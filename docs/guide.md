@@ -67,6 +67,17 @@ ssh lab 'chmod +x /tmp/dt; /tmp/dt duck blind after'
 
 A normal duplicate trace ends with `result 2 0 2` and `end 2`. The middle zero is the client's success status. The final two is the count.
 
+## Verify a native build
+
+Run the [native regression check](../tests/target.py) from a trusted checkout on a machine with QNX SDP 8.0, Python 3.10 or later and SSH access to a dedicated idle test guest. This replaces `dt`, `dt-threaded`, `manual.sh` and `inspect-queue.sh` in the guest's `/tmp`. Choose a fresh output directory each time.
+
+```sh
+source ~/qnx800/qnxsdp-env.sh
+python -m tests.target --host lab --out out/target
+```
+
+On Windows, run the Python command with `--wsl` to build with the SDP in WSL under `~/qnx800`. Pass `--config path/to/ssh-config` for a separate SSH configuration. The command forces both builds, installs them, checks two worker layouts with pidin, reads the job files and compares 134 recovery trials and 96 matrix runs to the recorded observations. It returns nonzero on any mismatch. The report includes deliberately failing controls. Use the command's exit status for this regression check. The public workflow runs the host and Docker checks without any guest credentials.
+
 ## Gate a change in CI
 
 ```sh
@@ -130,7 +141,7 @@ The [queue API](../qnx/queue.h) connects a C service to the harness. [The exampl
 4. Save your regression plan. Run `python -m doubletake compare --host lab --plan examples/labels.json` in CI. For a different workflow replace the plan path. Keep the baseline intentionally weaker to establish that the experiment can expose the error.
 5. For a device-side adapter, the alternative interface is `make -B -C qnx ADAPTERS=/absolute/path/to/adapters.c`. See [the dispenser](../qnx/adapters.c). The device process owns the counter. The separate `concurrent` probe queues two direct device requests while that process is parked. It bypasses the service.
 
-The [checkpoint library](../qnx/dt.h) can also instrument a disposable request handler. The [reference service](../qnx/fixtures.c) registers its channel, calls `dt_checkpoint` around the effect and replies to the original client. The director inspects TID 1. A multithreaded service requires a matching worker selection strategy. The two boundaries exercise whole operations. They do not model torn writes or power loss.
+The [checkpoint library](../qnx/dt.h) can also instrument a disposable request handler. The [reference service](../qnx/fixtures.c) registers its channel, calls `dt_checkpoint` around the effect and replies to the original client. The director reads the sender TID from the kernel's message metadata. Keep both calls on the thread doing the work and keep each request on that worker until it replies. The [threaded test](../evidence/threaded.txt) shows TID 1 waiting in JOIN and TID 2 blocked in REPLY before and after the service restart. Build this variant with `make -C qnx ../build/dt-threaded`. The runner dispatches one service request at a time. The two boundaries exercise whole operations. They do not model torn writes or power loss.
 
 ## Inspect the kernel trace
 

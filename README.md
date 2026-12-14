@@ -1,7 +1,7 @@
 # Double Take
 
 ![QNX 8.0](https://img.shields.io/badge/QNX-8.0-176ea3)
-![Host tests](https://img.shields.io/badge/host_tests-85_passed-26775a)
+![Host tests](https://img.shields.io/badge/host_tests-87_passed-26775a)
 ![Keyed trials](https://img.shields.io/badge/keyed_trials-64%2F64-26775a)
 [![MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 
@@ -25,11 +25,11 @@ The [label queue](examples/label_queue.c) makes the same problem visible in a di
 
 | Criterion | Where to look |
 |---|---|
-| Implementation | [The director](qnx/main.c#L136) checks two blocked threads, controls the reply and waits for HAM to restart the service. [Live session](evidence/manual.txt). |
+| Implementation | [The director](qnx/main.c#L138) checks two blocked threads, controls the reply and waits for HAM to restart the service. [Live session](evidence/manual.txt). |
 | Design | [Compare two runs](docs/compare.png) at the same client error. Change the recovery policy. Select a longer failure and shorten it to a measured example. |
 | Potential impact | [Test a reconnect change](docs/guide.md) in CI. The command returns a failure even if the client reports success. |
 | Innovation | [Match client histories](doubletake/evidence.py#L128) and look for a difference in the device records. [Test against an independent search](tests/test_evidence.py). |
-| QNX technologies | [Message gates](qnx/dt.c#L26), [HAM](qnx/main.c#L32), [thread status](qnx/main.c#L58), [resource manager](qnx/control.c#L91), [kernel trace](evidence/kernel.txt). |
+| QNX technologies | [Message gates](qnx/dt.c#L26), [HAM](qnx/main.c#L33), [thread status](qnx/main.c#L60), [resource manager](qnx/control.c#L91), [kernel trace](evidence/kernel.txt). |
 
 ## Run a new experiment
 
@@ -81,12 +81,14 @@ The service is a separate process. Its worker sends a second synchronous message
 
 The [QNX MsgSend reference](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html) describes what happens when the server dies. Both examples above lose the server while waiting for a reply. Only the device can distinguish them. [HAM](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/h/ham.html) starts the replacement. The client reconnects to its new channel.
 
+The director identifies the worker from the kernel's message metadata. In a [threaded service](evidence/threaded.txt), the main thread waits in JOIN while thread 2 handles the order. The director checks thread 2 on both sides of the operation, including after the restart. [Run both service layouts and the native test suites](docs/guide.md#verify-a-native-build).
+
 ## Evidence and scope
 
 | Claim | Code | Check |
 |---|---|---|
 | A stale step cannot advance a later gate | [Control device](qnx/control.c) | [Manual transcript](evidence/manual.txt) |
-| Concurrent requests can both be pending before release | [SEND state check](qnx/main.c#L97) | [Queued trials](evidence/qnx.txt) |
+| Concurrent requests can both be pending before release | [SEND state check](qnx/main.c#L94) | [Queued trials](evidence/qnx.txt) |
 | A repeated ID with a changed payload is rejected | [Device adapters](qnx/adapters.c) | [Conflicting payload trials](evidence/depth4.txt) |
 | Twenty failures in the main set have shorter measured examples | [Reduction](doubletake/evidence.py#L154) | [Reduction test](tests/test_evidence.py) |
 | An inconsistent count stops scoring | [Parser](doubletake/evidence.py) | [Faulty adapter](tests/faulty.c) and [target output](evidence/faulty.txt) |

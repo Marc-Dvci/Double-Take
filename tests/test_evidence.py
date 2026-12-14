@@ -11,6 +11,7 @@ from hypothesis import strategies as st
 from doubletake.__main__ import RECORD, ROOT
 from doubletake.capture import benchmark, catalogue, validate
 from doubletake.evidence import analyze, logical, pairs, parse, trial, verdict
+from tests.target import check_waits
 
 raw = RECORD.read_text()
 data = analyze(parse(raw))
@@ -144,20 +145,28 @@ def test_notification_order_is_independent_of_client_observation():
     assert [logical(r) for r in changed["runs"]] == [logical(r) for r in runs]
 
 
-def test_manual_blocking_chain():
-    lines = (ROOT / "evidence/manual.txt").read_text().splitlines()
-    start = next(x for x in lines if x.startswith("start ")).split()
-    director, cp, first = start[1:4]
-    second = next(x.split()[1] for x in lines if x.startswith("restart "))
-    assert "stale step rejected" in lines and first != second
-    for pid in (first, second):
-        for caller, server in ((cp, pid), (pid, director)):
-            assert any(
-                x.split()[0] == caller and x.split()[-2:] == ["REPLY", server]
-                for x in lines
-                if x.strip()
-            )
-    assert lines[-1] == "end 2"
+@pytest.mark.parametrize(("name", "tid"), [("manual", 1), ("threaded", 2)])
+def test_manual_blocking_chain(name, tid):
+    text = (ROOT / f"evidence/{name}.txt").read_text()
+    check_waits(text, tid)
+    with pytest.raises(ValueError, match="REPLY"):
+        check_waits(text, 3 - tid)
+
+
+def test_observed_job_files():
+    head, blind, keyed = (ROOT / "evidence/spool.txt").read_text().split("Policy ")
+    assert head.startswith("QNX 8.0")
+    for run, n in [(blind, 2), (keyed, 1)]:
+        rows = run.splitlines()
+        paths = []
+        for i, line in enumerate(rows):
+            if line.endswith(".job"):
+                checksum, size, path = line.split()
+                assert checksum == "2867692864" and size == "8"
+                assert rows[i + 1].split() == ["481", "1"]
+                paths.append(path)
+        assert len(paths) == 1 + n and len(set(paths)) == n and paths[0] == paths[1]
+        assert rows[-1] == f"end {n}"
 
 
 @given(st.integers(0, len(raw) - len("COMPLETE") - 1))

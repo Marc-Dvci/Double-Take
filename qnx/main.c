@@ -3,6 +3,7 @@
 #include <fcntl.h>
 #include <ha/ham.h>
 #include <process.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -39,13 +40,14 @@ static void supervise(int pid, char *line) {
     ham_entity_handle_free(e);
 }
 
-static int receive(message *m, int *sender) {
+static int receive(message *m, int *sender, int *tid) {
     struct _msg_info info;
     uint64_t timeout = 5000000000ULL;
     CHECK(TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_RECEIVE, NULL, &timeout, NULL) >= 0);
     int rc = MsgReceive(chid, m, sizeof *m, &info);
     CHECK(rc > 0 && info.msglen == sizeof *m);
     *sender = info.pid;
+    *tid = info.tid;
     return rc;
 }
 
@@ -55,12 +57,12 @@ static void reply(int rc, endpoint peer, int op) {
 }
 
 /* Both edges must be visible to the kernel while the worker is parked. */
-static void blocked(int pid, int on, int state) {
+static void blocked(int pid, int tid, int on, int state) {
     char path[64];
     snprintf(path, sizeof path, "/proc/%d/as", pid);
     int fd = open(path, O_RDONLY);
     CHECK(fd >= 0);
-    procfs_status s = {.tid = 1};
+    procfs_status s = {.tid = tid};
     int status = devctl(fd, DCMD_PROC_TIDSTATUS, &s, sizeof s, NULL);
     CHECK(close(fd) == 0);
     if (status || s.state != state || s.blocked.connect.pid != on) {
@@ -94,7 +96,7 @@ static void contest(char **argv, endpoint sensor, int token) {
             usleep(1000);
         }
         CHECK(close(fd) == 0);
-        blocked(p, sensor.pid, STATE_SEND);
+        blocked(p, 1, sensor.pid, STATE_SEND);
     }
     printf("queued %d %d %d\n", children[0], children[1], sensor.pid);
     reply(token, sensor, 0);
@@ -150,9 +152,9 @@ static void run(char **argv, request *items, int length) {
         dt_control_start();
     int dp = spawnl(P_NOWAIT, argv[0], argv[0], "device", parent, channel, argv[1], argv[2], NULL);
     CHECK(dp > 0);
-    int sender;
+    int sender, tid;
     message m;
-    int rc = receive(&m, &sender);
+    int rc = receive(&m, &sender, &tid);
     CHECK(sender == dp && m.op == READY && m.peer.pid == dp);
     endpoint sensor = m.peer;
     int dev = dt_connect(sensor);
@@ -173,15 +175,16 @@ static void run(char **argv, request *items, int length) {
         CHECK(count(dev) == 0);
     int first = spawnl(P_NOWAIT, argv[0], argv[0], "server", parent, channel, NULL);
     CHECK(first > 0);
-    rc = receive(&m, &sender);
+    rc = receive(&m, &sender, &tid);
     CHECK(sender == first && m.op == REGISTER && m.peer.pid == first);
     endpoint server = m.peer;
     supervise(first, line);
     connect_worker(rc, sensor, argv);
     int cp = spawnl(P_NOWAIT, argv[0], argv[0], "client", parent, channel, argv[2], NULL);
     CHECK(cp > 0);
-    rc = receive(&m, &sender);
+    rc = receive(&m, &sender, &tid);
     CHECK(sender == cp && m.op == READY);
+    int client_tid = tid;
     printf("start %d %d %d %d %d\n", director, cp, first, dp, length ? items[0].id : order);
     if (length)
         issue(rc, server, items[0]);
@@ -195,9 +198,10 @@ static void run(char **argv, request *items, int length) {
             printf("command %d %d %d %s\n", attempt, id, items[attempt - 1].payload, cut);
         }
         int crashed = 0, restarted = 0, reported = 0, retry = 0;
+        int worker_tid = 0;
         int result = -1, pending = 0;
         while (!reported || (crashed && !restarted)) {
-            rc = receive(&m, &sender);
+            rc = receive(&m, &sender, &tid);
             if (m.op == REGISTER) {
                 CHECK(crashed && !restarted && sender != server.pid && sender == m.peer.pid);
                 server = m.peer;
@@ -205,7 +209,7 @@ static void run(char **argv, request *items, int length) {
                 printf("restart %d\n", sender);
                 connect_worker(rc, sensor, argv);
             } else if (m.op == REPORT) {
-                CHECK(sender == cp && !reported && m.id == id);
+                CHECK(sender == cp && tid == client_tid && !reported && m.id == id);
                 result = m.value;
                 retry = m.payload;
                 CHECK((crashed && result == ESRCH) ||
@@ -217,8 +221,12 @@ static void run(char **argv, request *items, int length) {
                 CHECK(sender == server.pid && !crashed && m.id == id);
                 CHECK(m.op == BEFORE || m.op == AFTER);
                 const char *name = m.op == BEFORE ? "before" : "after";
-                blocked(cp, server.pid, STATE_REPLY);
-                blocked(server.pid, director, STATE_REPLY);
+                /* Follow the checkpoint's sender, even in a threaded service.
+                 * The same handler must own both boundaries of this request. */
+                CHECK(tid > 0 && (m.op == BEFORE ? !worker_tid : worker_tid == tid));
+                worker_tid = tid;
+                blocked(cp, client_tid, server.pid, STATE_REPLY);
+                blocked(server.pid, worker_tid, director, STATE_REPLY);
                 int effects = observed(dev, id);
                 crashed = manual ? dt_decide(attempt, name, effects) : cut && !strcmp(cut, name);
                 CHECK(length || !crashed || attempt <= 4);
@@ -272,6 +280,13 @@ static void run(char **argv, request *items, int length) {
     printf("end %d\n", effects);
 }
 
+#ifdef DT_THREADED
+static void *handler(void *arg) {
+    service(*(int *)arg);
+    return NULL;
+}
+#endif
+
 int main(int argc, char **argv) {
     alarm(30);
     setvbuf(stdout, NULL, _IOLBF, 0);
@@ -283,9 +298,15 @@ int main(int argc, char **argv) {
     if (argc >= 4 &&
         (!strcmp(argv[1], "server") || !strcmp(argv[1], "client") || !strcmp(argv[1], "device"))) {
         int c = dt_connect((endpoint){atoi(argv[2]), atoi(argv[3])});
-        if (!strcmp(argv[1], "server"))
+        if (!strcmp(argv[1], "server")) {
+#ifdef DT_THREADED
+            pthread_t thread;
+            CHECK(pthread_create(&thread, NULL, handler, &c) == 0);
+            CHECK(pthread_join(thread, NULL) == 0);
+#else
             service(c);
-        else if (argc == 5)
+#endif
+        } else if (argc == 5)
             client(c, !strcmp(argv[4], "stop"), order);
         else if (argc == 6)
             device(c, !strcmp(argv[4], "print"), !strcmp(argv[5], "last") ? 2 : !strcmp(argv[5], "keyed"));
