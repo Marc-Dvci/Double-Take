@@ -26,7 +26,7 @@ I worked on payment systems audits. For this test I wanted a way to count a dupl
 | Bonus | Best Use of QNX-specific Technologies |
 | Target | QNX OS 8.0.0, x86-64, QEMU with WHPX. C on the target, Python and JavaScript on the host. |
 | Result | A one-entry cache failed [16 of 48 schedules](evidence/matrix.txt). Full key history passed all 48. |
-| Tests | 88 host tests covering 99 % of lines and 98 % of branches, browser checks with axe-core, and a [native check](docs/guide.md#verify-a-native-build) that rebuilds both service layouts and repeats the QNX runs. |
+| Tests | 88 host tests covering 99 % of the lines and 98 % of the branches of the Python package, browser checks with axe-core, and a [native check](docs/guide.md#verify-a-native-build) that rebuilds both service layouts and repeats the QNX runs. |
 
 ## Why it matters
 
@@ -75,7 +75,7 @@ A maintainer has changed the recovery loop for a dispenser service. A health che
 
 The service is a separate process. Its worker sends a second synchronous message while the original client waits. The director holds the receive ID. At each gate it reads both wait states through `DCMD_PROC_TIDSTATUS`. It can release the worker or ask that worker to terminate itself. The test service is disposable.
 
-The [QNX MsgSend reference](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html) describes what happens when the server dies. Both examples above lose the server while waiting for a reply. Only the device can distinguish them. [HAM](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/h/ham.html) starts the replacement. The client reconnects to its new channel.
+The [QNX MsgSend reference](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html) describes what happens when the server dies. Both examples above lose the server while waiting for a reply. Only the device can distinguish them. [HAM](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/h/ham.html) starts the replacement. The director hands the client the replacement's channel in its reply, and the client connects to it.
 
 The director identifies the worker from the kernel's message metadata. In a [threaded service](evidence/threaded.txt), the main thread waits in JOIN while thread 2 handles the order. The director checks thread 2 on both sides of the operation, including after the restart. [Run both service layouts and the native test suites](docs/guide.md#verify-a-native-build).
 

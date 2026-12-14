@@ -118,7 +118,7 @@ echo "4 step" > "$node"
 wait "$p"
 ```
 
-Read one command at a time. Wait for the next numbered stop before writing. The device accepts the current number followed by `step` or `crash`. A stale number fails. Each gate allows 45 seconds. The worker exits itself on a crash decision. HAM starts a fresh worker. The director permits up to four losses per order.
+Read one command at a time. Wait for the next numbered stop before writing. The device accepts the current number followed by `step` or `crash`. A stale number fails. Each gate allows 45 seconds. The worker exits itself on a crash decision. HAM starts a fresh worker. In a single-order run the director permits up to four losses.
 
 ## Read the job files
 
