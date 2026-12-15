@@ -30,9 +30,12 @@ int dt_dispenser(message m, int keyed) {
     return total + 1;
 }
 
+/* DT_KEEP_QUEUE leaves the job files after the run, for a count made outside
+ * Double Take (qnx/count-queue.sh drains them). */
 int dt_spooler(message m, int keyed) {
     if (m.op == QUIT) {
-        queue_close(getpid());
+        if (!getenv("DT_KEEP_QUEUE"))
+            queue_close(getpid());
         return 0;
     }
     if (m.op == APPLY && queue_submit(getpid(), m.id, m.payload, keyed) < 0)

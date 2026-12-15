@@ -131,6 +131,23 @@ ssh lab 'sh /tmp/inspect-queue.sh'
 
 In the [transcript](../evidence/spool.txt), look for filenames ending in `000000.job` and `000001.job`. Both contain order 481 and payload 1. In the keyed run the first file stays in place and there is no second file. The PID in each filename belongs to the observer, which stays up across the service restart.
 
+## Count the queue from outside
+
+The [outside count](../qnx/count-queue.sh) checks the label queue without trusting any Double Take process. It runs
+orders 481, 482 and 481 again under the one-entry cache and under full key history, with the first reply lost after the
+job was written. `DT_KEEP_QUEUE=1` leaves the job files in place when the run ends. After every Double Take process has
+exited, the script drains the spool as a print consumer would: it decodes each file with `od`, prints it as a label,
+deletes it and counts the labels per order.
+
+```sh
+scp -O build/dt qnx/count-queue.sh lab:/tmp/
+ssh lab 'sh /tmp/count-queue.sh'
+```
+
+In the [transcript](../evidence/outside-count.txt) both policies give the client ESRCH, OK and OK. The consumer printed
+481 twice after the one-entry cache and once after full history. `python -m doubletake compare --plan
+examples/interleaved-labels.json` runs the same plan on the host, and CI publishes that pair on every push.
+
 ## Integrate a test build
 
 The [queue API](../qnx/queue.h) connects a C service to the harness. [The example](../examples/label_queue.c) uses only POSIX calls. The service worker writes a file. A separate observer opens the files and counts accepted jobs by ID. Both use a session number supplied by the director. HAM starts the replacement with the same observer. The replacement rebuilds its view from the job files.
@@ -141,7 +158,7 @@ The [queue API](../qnx/queue.h) connects a C service to the harness. [The exampl
 4. Save your regression plan. Run `python -m doubletake compare --host lab --plan examples/labels.json` in CI. For a different workflow replace the plan path. Keep the baseline intentionally weaker to establish that the experiment can expose the error.
 5. For a device-side adapter, the alternative interface is `make -B -C qnx ADAPTERS=/absolute/path/to/adapters.c`. See [the dispenser](../qnx/adapters.c). The device process owns the counter. The separate `concurrent` probe queues two direct device requests while that process is parked. It bypasses the service.
 
-The [checkpoint library](../qnx/dt.h) can also instrument a disposable request handler. The [reference service](../qnx/fixtures.c) registers its channel, calls `dt_checkpoint` around the effect and replies to the original client. The director reads the sender TID from the kernel's message metadata. Keep both calls on the thread doing the work and keep each request on that worker until it replies. The [threaded test](../evidence/threaded.txt) shows TID 1 waiting in JOIN and TID 2 blocked in REPLY before and after the service restart. Build this variant with `make -C qnx ../build/dt-threaded`. The runner dispatches one service request at a time. The two boundaries exercise whole operations. They do not model torn writes or power loss.
+The [checkpoint library](../qnx/dt.h) can also instrument a disposable request handler. The [reference service](../qnx/fixtures.c) registers its channel, calls `dt_checkpoint` around the effect and replies to the original client. The director reads the sender TID from the kernel's message metadata. Keep both calls on the thread doing the work and keep each request on that worker until it replies. The [threaded test](../evidence/threaded.txt) shows TID 1 waiting in JOIN and TID 2 blocked in REPLY before and after the service restart. Build this variant with `make -C qnx ../build/dt-threaded`. The runner dispatches one service request at a time. The two boundaries exercise whole operations.
 
 ## Inspect the kernel trace
 

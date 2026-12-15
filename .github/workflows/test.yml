@@ -32,6 +32,19 @@ jobs:
           EOF
           python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
       - run: python -m doubletake demo
+      - name: One schedule under both policies, counted from the job files
+        run: |
+          python -m doubletake compare --plan examples/interleaved-labels.json --out out/pair
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("out/pair/comparison.json"))
+          print("## Interleaved retry on the label queue: 481, 482, 481 again\n")
+          print("| Policy | Client saw | Jobs in the queue | Verdict |\n|---|---|---:|---|")
+          for r in d["runs"]:
+              seen = ", ".join(x["status"] for x in r["records"])
+              verdict = "duplicate 481" if r["issues"] else "no duplicate"
+              print(f"| {r['policy']} | {seen} | {r['effects']} | {verdict} |")
+          EOF
       - run: python -m playwright install --with-deps chromium
       - run: npm install --ignore-scripts --no-save axe-core@4.14.1
       - run: python tests/browser.py node_modules/axe-core/axe.min.js

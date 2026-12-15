@@ -31,11 +31,26 @@ The [matrix](../evidence/matrix.txt) holds 96 measured runs. Two IDs appear twic
 
 AABB and BBAA passed with either policy. In ABAB, if both first attempts take effect, each retry evicts the other ID. The short cache produces four effects for two orders. The [matrix test](../tests/test_matrix.py) checks every observed count against a separate sequence model. Run `python -m doubletake matrix --host lab --out out/matrix` to repeat it.
 
+## Counted outside Double Take
+
+The [outside count](../evidence/outside-count.txt) ran the interleaved plan on the label queue: 481 with its reply lost
+after the job was written, then 482, then 481 again. Both policies gave the client ESRCH, OK and OK. After every Double
+Take process had exited, a [shell consumer](../qnx/count-queue.sh) drained the spool and printed one label per job file.
+
+| Policy | Client replies | Labels printed for 481 | Labels printed for 482 |
+|---|---|---:|---:|
+| Last ID only | ESRCH, OK, OK | 2 | 1 |
+| Full history | ESRCH, OK, OK | 1 | 1 |
+
+The same plan through the workbench's QNX backend gave the same counts ([comparison](../evidence/interleaved-labels.json)):
+3 jobs and one duplicate for the one-entry cache, 2 jobs and none for full history. CI runs the plan on the host's
+worker processes on every push and writes both runs to the run page.
+
 ## Finding a pair
 
 I group trials by batch, fixture, policy, order ID and the sequence of client return codes through a failed attempt. The single-order suite uses payload 1. The workbench accepts a payload per request. A pair counts if the two device counts differ at that attempt. I exclude process IDs, elapsed time and later replies. The first 70 trials yielded 400 matches. One trial can belong to many pairs, including at different attempts. A matched pair can still finish correctly under keyed retry.
 
-For each failure the reducer tries shorter subsequences of the crash choices, starting with no crash. It keeps the first recorded trial in the same group with the same fixture, policy and verdict. Twenty failures reduced to one crash after the effect. The reduction covers observed schedules. It makes no claim about arbitrary CPU interleavings.
+For each failure the reducer tries shorter subsequences of the crash choices, starting with no crash. It keeps the first recorded trial in the same group with the same fixture, policy and verdict. Twenty failures reduced to one crash after the effect. The reduction covers observed schedules.
 
 ## Equal trial budget
 

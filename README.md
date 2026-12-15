@@ -27,7 +27,7 @@ I worked on payment systems audits. For this test I wanted a way to count a dupl
 | Category | Developer Tooling & Host Tools |
 | Bonus | Best Use of QNX-specific Technologies |
 | Target | QNX OS 8.0.0, x86-64, QEMU with WHPX. C on the target, Python and JavaScript on the host. |
-| Result | A one-entry cache failed [16 of 48 schedules](evidence/matrix.txt). Full key history passed all 48. |
+| Result | A one-entry cache failed [16 of 48 schedules](evidence/matrix.txt). Full key history passed all 48. Counted [outside Double Take](evidence/outside-count.txt): the same interleaved retry printed order 481 twice under the one-entry cache and once under full history. |
 | Tests | 88 host tests covering 99 % of the lines and 98 % of the branches of the Python package, browser checks with axe-core, and a [native check](docs/guide.md#verify-a-native-build) that rebuilds both service layouts and repeats the QNX runs. |
 
 ## Why it matters
@@ -37,6 +37,8 @@ QNX runs machines that act on the physical world: medical devices, robot cells, 
 QNX makes that gap testable. A service call is a synchronous message, so the moment between doing the work and replying is a kernel state: the client is REPLY-blocked on the service. Double Take holds that state open, checks it through procfs, ends the service on a chosen side of the effect, lets HAM restart it and counts what the device did. The saved schedule then fails the build whenever a retry dispenses twice.
 
 The [label queue](examples/label_queue.c) shows the same problem in a directory. A [shell inspection on QNX](evidence/spool.txt) found two separate eight-byte files for order 481 after a blind retry. Keeping the original receipt left one file. [Repeat the inspection](docs/guide.md#read-the-job-files).
+
+The count does not have to come from Double Take. In the [outside count](evidence/outside-count.txt), the guest runs orders 481, 482 and 481 again, with the first reply lost after the job was written. Both policies give the client the same replies: ESRCH, then OK, then OK. Then every Double Take process exits, and a separate [shell consumer](qnx/count-queue.sh) drains the spool, prints each job as a label and counts them. With the one-entry cache it printed 481 twice. With full key history it printed 481 once. CI runs the same plan on every push and puts both runs, client replies beside job counts, on the run page and in the `double-take-report` artifact.
 
 ## For judges
 
@@ -90,11 +92,12 @@ The director identifies the worker from the kernel's message metadata. In a [thr
 | A stale step cannot advance a later gate | [Control device](qnx/control.c) | [Manual transcript](evidence/manual.txt) |
 | Concurrent requests can both be pending before release | [SEND state check](qnx/main.c#L94) | [Queued trials](evidence/qnx.txt) |
 | A repeated ID with a changed payload is rejected | [Device adapters](qnx/adapters.c) | [Conflicting payload trials](evidence/depth4.txt) |
+| An interleaved retry prints a label twice under the one-entry cache and once under full history, counted by a consumer outside Double Take | [Outside count](qnx/count-queue.sh) | [QNX transcript](evidence/outside-count.txt), [QNX comparison](evidence/interleaved-labels.json) |
 | Twenty failures in the main set have shorter measured examples | [Reduction](doubletake/evidence.py#L154) | [Reduction test](tests/test_evidence.py) |
 | An inconsistent count stops scoring | [Parser](doubletake/evidence.py) | [Faulty adapter](tests/faulty.c) and [target output](evidence/faulty.txt) |
 | The workbench accepts only its own address | [Request check](doubletake/server.py) | [Loopback and Codespaces tests](tests/test_lab.py) |
 
-On the guest, QNX runs the processes, messaging, restarts and queue files. The duck dispenser is a separate QNX process that owns its count. A label counts when the job enters the queue. The worker reopens the queue after restart. Each comparison starts fresh and accepts up to 24 requests per policy. The observer remains up. Power loss, mid-write interruption and physical delivery need separate evidence.
+On the guest, QNX runs the processes, messaging, restarts and queue files. The duck dispenser is a separate QNX process that owns its count. A label counts when the job enters the queue. The worker reopens the queue after restart. Each comparison starts fresh and accepts up to 24 requests per policy.
 
 ## Run it
 
